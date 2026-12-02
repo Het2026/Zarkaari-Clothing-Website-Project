@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wedding wear and jewellery</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:100%; height:100%">
+
+<sc-if value="{{ isLehenga }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<defs><linearGradient id="gzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.3"></stop><stop offset="0.25" stop-color="#000" stop-opacity="0"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#000" stop-opacity="0.32"></stop></linearGradient><linearGradient id="gzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="0.55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.24"></stop></linearGradient></defs>
+<ellipse cx="100" cy="257" rx="88" ry="4.5" fill="#000" fill-opacity="0.16"></ellipse>
+<path d="M76 106 H124 C132 150 168 200 195 249 Q100 266 5 249 C32 200 68 150 76 106 Z" style="fill: {{tone}}"></path>
+<path d="M76 106 H124 C132 150 168 200 195 249 Q100 266 5 249 C32 200 68 150 76 106 Z" fill="url(#gzS)"></path>
+<path d="M76 106 H124 C132 150 168 200 195 249 Q100 266 5 249 C32 200 68 150 76 106 Z" fill="url(#gzD)"></path>
+<g style="fill:none; stroke: {{stroke}}; stroke-width:0.8; stroke-linecap:round">
+<path d="M88 112 C78 168 60 214 34 252"></path>
+<path d="M100 112 V262"></path>
+<path d="M112 112 C122 168 140 214 166 252"></path>
+</g>
+<g style="fill:none; stroke: {{accent}}; stroke-width:1.6; stroke-linecap:round">
+<path d="M63 150 Q100 160 137 150"></path>
+<path d="M66 154 Q100 164 134 154" style="stroke-dasharray:1 4"></path>
+<path d="M40 196 Q100 207 160 196"></path>
+<path d="M42 200 Q100 211 158 200" style="stroke-dasharray:1 4"></path>
+</g>
+<g style="fill: {{accent}}">
+<circle cx="70" cy="176" r="1.7"></circle><circle cx="86" cy="178" r="1.7"></circle><circle cx="114" cy="178" r="1.7"></circle><circle cx="130" cy="176" r="1.7"></circle>
+<circle cx="42" cy="224" r="1.7"></circle><circle cx="58" cy="226" r="1.7"></circle><circle cx="74" cy="228" r="1.7"></circle><circle cx="126" cy="228" r="1.7"></circle><circle cx="142" cy="226" r="1.7"></circle><circle cx="158" cy="224" r="1.7"></circle>
+</g>
+<g style="fill: {{accent}}; fill-opacity:0.92">
+<path d="M100 232 Q90 220 100 206 Q110 220 100 232 Z"></path>
+<path d="M100 232 Q84 228 80 214 Q94 214 100 232 Z"></path>
+<path d="M100 232 Q116 228 120 214 Q106 214 100 232 Z"></path>
+</g>
+<path d="M6 237 Q100 255 194 237 L195 249 Q100 266 5 249 Z" style="fill: {{accent}}; fill-opacity:0.92"></path>
+<path d="M7 243 Q100 261 193 243" style="fill:none; stroke: {{tone}}; stroke-width:1.4; stroke-dasharray:2 3.5; stroke-opacity:0.75"></path>
+<path d="M76 104 H124 V111 H76 Z" style="fill: {{accent}}"></path>
+<path d="M73 30 L88 28 Q100 46 112 28 L127 30 L141 50 L133 66 L127 60 L126 98 L74 98 L73 60 L67 66 L59 50 Z" style="fill: {{tone}}"></path>
+<path d="M73 30 L88 28 Q100 46 112 28 L127 30 L141 50 L133 66 L127 60 L126 98 L74 98 L73 60 L67 66 L59 50 Z" fill="url(#gzS)"></path>
+<g style="fill:none; stroke: {{accent}}; stroke-width:2.2; stroke-linecap:round">
+<path d="M88 28 Q100 46 112 28"></path>
+<path d="M74 96 H126"></path>
+<path d="M59 50 L67 66"></path>
+<path d="M141 50 L133 66"></path>
+</g>
+<g style="fill: {{accent}}"><circle cx="90" cy="66" r="2.6"></circle><circle cx="110" cy="66" r="2.6"></circle><circle cx="100" cy="78" r="2.2"></circle></g>
+<path d="M60 44 L74 34 C82 76 112 104 136 116 L156 178 Q146 184 138 180 L126 138 C92 122 64 92 60 44 Z" style="fill: {{tone}}; fill-opacity:0.55"></path>
+<path d="M74 34 C82 76 112 104 136 116 L156 178" style="fill:none; stroke: {{accent}}; stroke-width:1.8; stroke-linecap:round"></path>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isSaree }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<defs><linearGradient id="gzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.3"></stop><stop offset="0.25" stop-color="#000" stop-opacity="0"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#000" stop-opacity="0.32"></stop></linearGradient><linearGradient id="gzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="0.55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.24"></stop></linearGradient></defs>
+<ellipse cx="100" cy="257" rx="70" ry="4" fill="#000" fill-opacity="0.16"></ellipse>
+<path d="M72 84 H128 L152 254 Q100 262 48 254 Z" style="fill: {{tone}}"></path>
+<path d="M72 84 H128 L152 254 Q100 262 48 254 Z" fill="url(#gzS)"></path>
+<path d="M72 84 H128 L152 254 Q100 262 48 254 Z" fill="url(#gzD)"></path>
+<g style="fill:none; stroke: {{stroke}}; stroke-width:0.9; stroke-linecap:round">
+<path d="M96 112 L66 254"></path><path d="M100 112 L84 254"></path><path d="M104 112 L102 254"></path><path d="M108 112 L120 254"></path><path d="M112 112 L138 254"></path>
+</g>
+<path d="M49 238 Q100 246 151 238 L152 254 Q100 262 48 254 Z" style="fill: {{accent}}; fill-opacity:0.95"></path>
+<path d="M50 243 Q100 251 150 243" style="fill:none; stroke: {{tone}}; stroke-width:1.2; stroke-dasharray:2 3; stroke-opacity:0.8"></path>
+<path d="M74 26 L88 24 Q100 38 112 24 L126 26 L140 44 L131 58 L126 52 L126 86 L74 86 L74 52 L69 58 L60 44 Z" style="fill: {{tone}}"></path>
+<path d="M74 26 L88 24 Q100 38 112 24 L126 26 L140 44 L131 58 L126 52 L126 86 L74 86 L74 52 L69 58 L60 44 Z" fill="#000" fill-opacity="0.2"></path>
+<path d="M88 24 Q100 38 112 24" style="fill:none; stroke: {{accent}}; stroke-width:2.2; stroke-linecap:round"></path>
+<path d="M62 44 L76 34 C90 74 124 104 146 126 L170 254 L140 254 L126 148 C96 128 70 96 62 44 Z" style="fill: {{tone}}"></path>
+<path d="M62 44 L76 34 C90 74 124 104 146 126 L170 254 L140 254 L126 148 C96 128 70 96 62 44 Z" fill="url(#gzS)"></path>
+<path d="M76 34 C90 74 124 104 146 126 L170 254" style="fill:none; stroke: {{accent}}; stroke-width:3; stroke-linecap:round"></path>
+<path d="M141 228 L169 228 L170 254 L140 254 Z" style="fill: {{accent}}"></path>
+<g style="fill:none; stroke: {{accent}}; stroke-width:1.2; stroke-linecap:round"><path d="M142 254 V260"></path><path d="M149 254 V261"></path><path d="M156 254 V260"></path><path d="M163 254 V261"></path></g>
+<g style="fill: {{accent}}"><circle cx="100" cy="92" r="2"></circle><circle cx="114" cy="106" r="2"></circle><circle cx="128" cy="124" r="2"></circle><circle cx="138" cy="170" r="2"></circle><circle cx="148" cy="200" r="2"></circle></g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isAnarkali }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<defs><linearGradient id="gzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.3"></stop><stop offset="0.25" stop-color="#000" stop-opacity="0"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#000" stop-opacity="0.32"></stop></linearGradient><linearGradient id="gzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="0.55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.24"></stop></linearGradient></defs>
+<ellipse cx="100" cy="257" rx="86" ry="4.5" fill="#000" fill-opacity="0.16"></ellipse>
+<path d="M72 100 H128 C140 150 172 200 188 252 Q100 264 12 252 C28 200 60 150 72 100 Z" style="fill: {{tone}}"></path>
+<path d="M72 100 H128 C140 150 172 200 188 252 Q100 264 12 252 C28 200 60 150 72 100 Z" fill="url(#gzS)"></path>
+<path d="M72 100 H128 C140 150 172 200 188 252 Q100 264 12 252 C28 200 60 150 72 100 Z" fill="url(#gzD)"></path>
+<g style="fill:none; stroke: {{stroke}}; stroke-width:0.8; stroke-linecap:round">
+<path d="M84 104 C70 170 46 220 28 252"></path><path d="M100 104 V262"></path><path d="M116 104 C130 170 154 220 172 252"></path>
+</g>
+<path d="M80 24 L91 22 L100 42 L109 22 L120 24 L144 38 L150 120 L139 122 L133 74 L128 96 L72 96 L67 74 L61 122 L50 120 L56 38 Z" style="fill: {{tone}}"></path>
+<path d="M80 24 L91 22 L100 42 L109 22 L120 24 L144 38 L150 120 L139 122 L133 74 L128 96 L72 96 L67 74 L61 122 L50 120 L56 38 Z" fill="url(#gzS)"></path>
+<path d="M72 94 H128 V102 H72 Z" style="fill: {{accent}}"></path>
+<g style="fill:none; stroke: {{accent}}; stroke-width:1.8; stroke-linecap:round">
+<path d="M91 22 L100 42 L109 22" style="stroke-width:2.4"></path>
+<path d="M76 50 Q100 74 124 50"></path>
+<path d="M50 120 L61 122" style="stroke-width:3"></path>
+<path d="M150 120 L139 122" style="stroke-width:3"></path>
+<path d="M44 194 Q100 206 156 194"></path>
+<path d="M46 198 Q100 210 154 198" style="stroke-dasharray:1 4"></path>
+</g>
+<g style="fill: {{accent}}"><circle cx="100" cy="64" r="2.4"></circle><circle cx="88" cy="70" r="1.8"></circle><circle cx="112" cy="70" r="1.8"></circle><circle cx="76" cy="152" r="1.7"></circle><circle cx="124" cy="152" r="1.7"></circle><circle cx="100" cy="150" r="1.7"></circle></g>
+<path d="M15 238 Q100 252 186 238 L188 252 Q100 264 12 252 Z" style="fill: {{accent}}; fill-opacity:0.92"></path>
+<path d="M16 244 Q100 258 185 244" style="fill:none; stroke: {{tone}}; stroke-width:1.4; stroke-dasharray:2 3.5; stroke-opacity:0.75"></path>
+<g transform="translate(200 0) scale(-1 1)">
+<path d="M58 40 L72 30 C80 70 108 100 128 112 L148 172 Q138 178 130 174 L120 134 C88 120 62 90 58 40 Z" style="fill: {{tone}}; fill-opacity:0.5"></path>
+<path d="M72 30 C80 70 108 100 128 112 L148 172" style="fill:none; stroke: {{accent}}; stroke-width:1.8; stroke-linecap:round"></path>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isSherwani }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<defs><linearGradient id="gzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.3"></stop><stop offset="0.25" stop-color="#000" stop-opacity="0"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#000" stop-opacity="0.32"></stop></linearGradient><linearGradient id="gzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="0.55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.24"></stop></linearGradient></defs>
+<ellipse cx="100" cy="257" rx="54" ry="4" fill="#000" fill-opacity="0.16"></ellipse>
+<path d="M72 176 H128 L132 252 H106 L100 204 L94 252 H68 Z" style="fill: {{tone}}"></path>
+<path d="M72 176 H128 L132 252 H106 L100 204 L94 252 H68 Z" fill="url(#gzS)"></path>
+<path d="M68 239 H94 M106 239 H132" style="fill:none; stroke: {{stroke}}; stroke-width:0.9"></path>
+<path d="M68 247 H94 M106 247 H132" style="fill:none; stroke: {{accent}}; stroke-width:1.8"></path>
+<path d="M66 28 L86 20 H114 L134 28 L154 42 L159 132 L147 134 L145 92 L152 178 Q100 190 48 178 L55 92 L53 134 L41 132 L46 42 Z" style="fill: {{tone}}"></path>
+<path d="M66 28 L86 20 H114 L134 28 L154 42 L159 132 L147 134 L145 92 L152 178 Q100 190 48 178 L55 92 L53 134 L41 132 L46 42 Z" fill="url(#gzS)"></path>
+<path d="M66 28 L86 20 H114 L134 28 L154 42 L159 132 L147 134 L145 92 L152 178 Q100 190 48 178 L55 92 L53 134 L41 132 L46 42 Z" fill="url(#gzD)"></path>
+<path d="M86 20 H114 V31 Q100 38 86 31 Z" fill="#000" fill-opacity="0.18"></path>
+<path d="M100 38 V186" style="fill:none; stroke: {{stroke}}; stroke-width:1"></path>
+<g style="fill: {{accent}}"><circle cx="100" cy="54" r="2.8"></circle><circle cx="100" cy="80" r="2.8"></circle><circle cx="100" cy="106" r="2.8"></circle><circle cx="100" cy="132" r="2.8"></circle><circle cx="100" cy="158" r="2.8"></circle></g>
+<g style="fill:none; stroke: {{accent}}; stroke-width:1.4; stroke-linecap:round">
+<path d="M86 20 H114" style="stroke-width:2"></path>
+<path d="M70 52 C84 54 90 68 82 80 C76 88 66 82 70 74 C73 68 80 69 80 75"></path>
+<path d="M66 104 C74 100 86 102 90 112"></path>
+<path d="M62 120 C74 116 86 118 92 128"></path>
+<path d="M52 168 Q100 180 148 168" style="stroke-width:2.2"></path>
+<path d="M50 175 Q100 187 150 175" style="stroke-dasharray:1 4"></path>
+<path d="M41 132 L53 134" style="stroke-width:3.4"></path>
+<path d="M159 132 L147 134" style="stroke-width:3.4"></path>
+</g>
+<path d="M120 22 L138 30 L142 44 L128 150 L112 152 Z" style="fill: {{accent}}; fill-opacity:0.92"></path>
+<path d="M120 22 L138 30 L142 44 L128 150" style="fill:none; stroke: {{tone}}; stroke-width:1.2; stroke-dasharray:2 3; stroke-opacity:0.7"></path>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isBandhgala }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<defs><linearGradient id="gzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.3"></stop><stop offset="0.25" stop-color="#000" stop-opacity="0"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#000" stop-opacity="0.32"></stop></linearGradient><linearGradient id="gzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="0.55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.24"></stop></linearGradient></defs>
+<ellipse cx="100" cy="257" rx="56" ry="4" fill="#000" fill-opacity="0.16"></ellipse>
+<path d="M64 150 H136 L140 254 H106 L100 182 L94 254 H60 Z" style="fill: {{tone}}"></path>
+<path d="M64 150 H136 L140 254 H106 L100 182 L94 254 H60 Z" fill="url(#gzS)"></path>
+<path d="M82 160 L78 254 M118 160 L122 254" style="fill:none; stroke: {{stroke}}; stroke-width:0.9"></path>
+<path d="M64 28 L86 20 H114 L136 28 L156 42 L160 122 L148 124 L146 88 L146 152 H54 L54 88 L52 124 L40 122 L44 42 Z" style="fill: {{tone}}"></path>
+<path d="M64 28 L86 20 H114 L136 28 L156 42 L160 122 L148 124 L146 88 L146 152 H54 L54 88 L52 124 L40 122 L44 42 Z" fill="url(#gzS)"></path>
+<path d="M64 28 L86 20 H114 L136 28 L156 42 L160 122 L148 124 L146 88 L146 152 H54 L54 88 L52 124 L40 122 L44 42 Z" fill="url(#gzD)"></path>
+<path d="M86 20 H114 V32 Q100 38 86 32 Z" fill="#000" fill-opacity="0.2"></path>
+<g style="fill:none; stroke: {{accent}}; stroke-opacity:0.4; stroke-width:1; stroke-dasharray:1 3"><path d="M70 40 V150"></path><path d="M84 40 V150"></path><path d="M116 40 V150"></path><path d="M130 40 V150"></path></g>
+<path d="M100 36 V152" style="fill:none; stroke: {{stroke}}; stroke-width:1"></path>
+<g style="fill: {{accent}}"><circle cx="100" cy="46" r="2.8"></circle><circle cx="100" cy="66" r="2.8"></circle><circle cx="100" cy="86" r="2.8"></circle><circle cx="100" cy="106" r="2.8"></circle><circle cx="100" cy="126" r="2.8"></circle></g>
+<path d="M86 20 H114" style="fill:none; stroke: {{accent}}; stroke-width:2"></path>
+<path d="M62 124 H84 V132 H62 Z M116 124 H138 V132 H116 Z" style="fill:none; stroke: {{stroke}}; stroke-width:1.2"></path>
+<path d="M114 58 H132" style="fill:none; stroke: {{stroke}}; stroke-width:1.4"></path>
+<path d="M116 56 L124 48 L132 56 Z" style="fill: {{accent}}"></path>
+<path d="M54 148 H146" style="fill:none; stroke: {{accent}}; stroke-width:1.6"></path>
+<path d="M40 122 L52 124" style="fill:none; stroke: {{accent}}; stroke-width:3"></path>
+<path d="M160 122 L148 124" style="fill:none; stroke: {{accent}}; stroke-width:3"></path>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isKurta }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<defs><linearGradient id="gzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.3"></stop><stop offset="0.25" stop-color="#000" stop-opacity="0"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#000" stop-opacity="0.32"></stop></linearGradient><linearGradient id="gzD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="0.55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0.24"></stop></linearGradient></defs>
+<ellipse cx="100" cy="257" rx="50" ry="4" fill="#000" fill-opacity="0.16"></ellipse>
+<path d="M66 194 H134 L136 254 H106 L100 218 L94 254 H64 Z" style="fill: {{tone}}"></path>
+<path d="M66 194 H134 L136 254 H106 L100 218 L94 254 H64 Z" fill="url(#gzS)"></path>
+<path d="M64 242 H94 M106 242 H136" style="fill:none; stroke: {{stroke}}; stroke-width:0.9"></path>
+<path d="M70 24 L88 20 H112 L130 24 L152 38 L156 120 L146 122 L142 84 L144 196 H56 L58 84 L54 122 L44 120 L48 38 Z" style="fill: {{tone}}"></path>
+<path d="M70 24 L88 20 H112 L130 24 L152 38 L156 120 L146 122 L142 84 L144 196 H56 L58 84 L54 122 L44 120 L48 38 Z" fill="url(#gzS)"></path>
+<path d="M70 24 L88 20 H112 L130 24 L152 38 L156 120 L146 122 L142 84 L144 196 H56 L58 84 L54 122 L44 120 L48 38 Z" fill="url(#gzD)"></path>
+<path d="M88 20 H112 V30 Q100 34 88 30 Z" fill="#000" fill-opacity="0.16"></path>
+<path d="M95 32 H105 V122 H95 Z" style="fill: {{accent}}; fill-opacity:0.22"></path>
+<g style="fill:none; stroke: {{accent}}; stroke-width:1.2; stroke-linecap:round"><path d="M92 34 V120" style="stroke-dasharray:1 3"></path><path d="M108 34 V120" style="stroke-dasharray:1 3"></path><path d="M56 182 H144" style="stroke-width:2"></path><path d="M56 188 H144" style="stroke-dasharray:1 4"></path><path d="M44 120 L54 122" style="stroke-width:3"></path><path d="M156 120 L146 122" style="stroke-width:3"></path></g>
+<g style="fill: {{accent}}"><circle cx="100" cy="42" r="2.2"></circle><circle cx="100" cy="60" r="2.2"></circle><circle cx="100" cy="78" r="2.2"></circle><circle cx="100" cy="96" r="2.2"></circle><circle cx="100" cy="114" r="2.2"></circle></g>
+<path d="M58 160 V196 M142 160 V196" style="fill:none; stroke: {{stroke}}; stroke-width:1"></path>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isNecklace }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<g style="fill:none; stroke: {{accent}}; stroke-linecap:round">
+<path d="M30 40 L22 14" style="stroke-width:2"></path>
+<path d="M170 40 L178 14" style="stroke-width:2"></path>
+<path d="M30 40 Q100 220 170 40" style="stroke-width:3.4"></path>
+<path d="M44 40 Q100 170 156 40" style="stroke-width:2.6"></path>
+<path d="M58 38 Q100 110 142 38" style="stroke-width:2"></path>
+<path d="M100 130 V142" style="stroke-width:2.4"></path>
+</g>
+<g style="fill: {{tone}}; stroke: {{accent}}; stroke-width:1.6">
+<circle cx="44" cy="72" r="5.4"></circle><circle cx="58" cy="98" r="5.4"></circle><circle cx="79" cy="122" r="5.4"></circle><circle cx="100" cy="130" r="5.4"></circle><circle cx="121" cy="122" r="5.4"></circle><circle cx="142" cy="98" r="5.4"></circle><circle cx="156" cy="72" r="5.4"></circle>
+</g>
+<g style="fill:#F4EFE6; stroke: {{accent}}; stroke-width:1"><circle cx="55" cy="63" r="3.4"></circle><circle cx="72" cy="89" r="3.4"></circle><circle cx="100" cy="105" r="3.4"></circle><circle cx="128" cy="89" r="3.4"></circle><circle cx="145" cy="63" r="3.4"></circle></g>
+<g style="fill: {{accent}}"><circle cx="79" cy="65" r="2.6"></circle><circle cx="100" cy="74" r="2.6"></circle><circle cx="121" cy="65" r="2.6"></circle></g>
+<path d="M100 142 L120 166 Q100 202 80 166 Z" style="fill: {{tone}}; stroke: {{accent}}; stroke-width:3; stroke-linejoin:round"></path>
+<path d="M100 152 L112 168 Q100 188 88 168 Z" fill="#fff" fill-opacity="0.22"></path>
+<g style="fill:#F4EFE6; stroke: {{accent}}; stroke-width:1"><circle cx="84" cy="200" r="4"></circle><circle cx="100" cy="210" r="4"></circle><circle cx="116" cy="200" r="4"></circle></g>
+<g fill="#fff" fill-opacity="0.7"><circle cx="42" cy="70" r="1.6"></circle><circle cx="98" cy="128" r="1.6"></circle><circle cx="154" cy="70" r="1.6"></circle></g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isJhumka }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<g transform="translate(0 46)">
+<circle cx="62" cy="34" r="9" style="fill: {{accent}}"></circle><circle cx="62" cy="34" r="4.5" style="fill: {{tone}}"></circle>
+<path d="M62 43 V54" style="fill:none; stroke: {{accent}}; stroke-width:3"></path>
+<path d="M40 90 Q40 56 62 56 Q84 56 84 90 Z" style="fill: {{accent}}"></path>
+<path d="M36 90 H88 L92 112 H32 Z" style="fill: {{accent}}"></path>
+<path d="M40 90 Q40 56 62 56 Q84 56 84 90 Z" fill="#fff" fill-opacity="0.18"></path>
+<g style="fill: {{tone}}"><circle cx="52" cy="76" r="3.4"></circle><circle cx="62" cy="68" r="3.4"></circle><circle cx="72" cy="76" r="3.4"></circle><circle cx="42" cy="101" r="3"></circle><circle cx="54" cy="101" r="3"></circle><circle cx="66" cy="101" r="3"></circle><circle cx="78" cy="101" r="3"></circle></g>
+<g style="fill:#F4EFE6; stroke: {{accent}}; stroke-width:0.8"><circle cx="38" cy="122" r="3.2"></circle><circle cx="50" cy="124" r="3.2"></circle><circle cx="62" cy="125" r="3.2"></circle><circle cx="74" cy="124" r="3.2"></circle><circle cx="86" cy="122" r="3.2"></circle></g>
+</g>
+<g transform="translate(76 46)">
+<circle cx="62" cy="34" r="9" style="fill: {{accent}}"></circle><circle cx="62" cy="34" r="4.5" style="fill: {{tone}}"></circle>
+<path d="M62 43 V54" style="fill:none; stroke: {{accent}}; stroke-width:3"></path>
+<path d="M40 90 Q40 56 62 56 Q84 56 84 90 Z" style="fill: {{accent}}"></path>
+<path d="M36 90 H88 L92 112 H32 Z" style="fill: {{accent}}"></path>
+<path d="M40 90 Q40 56 62 56 Q84 56 84 90 Z" fill="#fff" fill-opacity="0.18"></path>
+<g style="fill: {{tone}}"><circle cx="52" cy="76" r="3.4"></circle><circle cx="62" cy="68" r="3.4"></circle><circle cx="72" cy="76" r="3.4"></circle><circle cx="42" cy="101" r="3"></circle><circle cx="54" cy="101" r="3"></circle><circle cx="66" cy="101" r="3"></circle><circle cx="78" cy="101" r="3"></circle></g>
+<g style="fill:#F4EFE6; stroke: {{accent}}; stroke-width:0.8"><circle cx="38" cy="122" r="3.2"></circle><circle cx="50" cy="124" r="3.2"></circle><circle cx="62" cy="125" r="3.2"></circle><circle cx="74" cy="124" r="3.2"></circle><circle cx="86" cy="122" r="3.2"></circle></g>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isBangles }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<g style="fill:none; stroke: {{accent}}; stroke-linecap:round">
+<ellipse cx="100" cy="104" rx="44" ry="15" style="stroke-width:7"></ellipse>
+<ellipse cx="100" cy="126" rx="54" ry="18" style="stroke-width:9"></ellipse>
+<ellipse cx="100" cy="150" rx="64" ry="21" style="stroke-width:7"></ellipse>
+<ellipse cx="100" cy="176" rx="74" ry="24" style="stroke-width:10"></ellipse>
+</g>
+<g style="fill: {{tone}}; stroke: {{accent}}; stroke-width:1"><circle cx="138" cy="133" r="4"></circle><circle cx="128" cy="139" r="4"></circle><circle cx="100" cy="144" r="4"></circle><circle cx="72" cy="139" r="4"></circle><circle cx="62" cy="133" r="4"></circle></g>
+<g style="fill: {{tone}}; stroke: {{accent}}; stroke-width:1"><circle cx="161" cy="187" r="4.6"></circle><circle cx="135" cy="196" r="4.6"></circle><circle cx="100" cy="200" r="4.6"></circle><circle cx="65" cy="196" r="4.6"></circle><circle cx="39" cy="187" r="4.6"></circle></g>
+<g fill="#fff" fill-opacity="0.65"><circle cx="99" cy="143" r="1.4"></circle><circle cx="99" cy="199" r="1.4"></circle></g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isJutti }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<defs><linearGradient id="gzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.3"></stop><stop offset="0.25" stop-color="#000" stop-opacity="0"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#000" stop-opacity="0.32"></stop></linearGradient></defs>
+<ellipse cx="100" cy="252" rx="84" ry="5" fill="#000" fill-opacity="0.16"></ellipse>
+<g transform="translate(-8 -2) scale(0.82)">
+<path d="M28 208 C24 178 40 156 70 150 C98 144 130 150 154 168 C166 176 176 178 184 168 C188 184 176 204 150 208 C110 214 60 216 28 208 Z" style="fill: {{tone}}"></path>
+<path d="M28 208 C24 178 40 156 70 150 C98 144 130 150 154 168 C166 176 176 178 184 168 C188 184 176 204 150 208 C110 214 60 216 28 208 Z" fill="url(#gzS)"></path>
+<path d="M30 210 C70 222 120 220 152 212" style="fill:none; stroke:#1B1B1B; stroke-width:5; stroke-linecap:round"></path>
+<path d="M70 150 C98 144 130 150 154 168" style="fill:none; stroke: {{accent}}; stroke-width:2.2; stroke-linecap:round"></path>
+<path d="M112 150 C134 156 156 172 166 192" style="fill:none; stroke: {{accent}}; stroke-width:2; stroke-linecap:round"></path>
+<circle cx="140" cy="176" r="3.4" style="fill: {{accent}}"></circle>
+</g>
+<g transform="translate(8 36) scale(0.95)">
+<path d="M28 208 C24 178 40 156 70 150 C98 144 130 150 154 168 C166 176 176 178 184 168 C188 184 176 204 150 208 C110 214 60 216 28 208 Z" style="fill: {{tone}}"></path>
+<path d="M28 208 C24 178 40 156 70 150 C98 144 130 150 154 168 C166 176 176 178 184 168 C188 184 176 204 150 208 C110 214 60 216 28 208 Z" fill="url(#gzS)"></path>
+<path d="M30 210 C70 222 120 220 152 212" style="fill:none; stroke:#1B1B1B; stroke-width:5; stroke-linecap:round"></path>
+<path d="M44 160 C40 180 42 198 48 208" style="fill:none; stroke: {{stroke}}; stroke-width:1.2"></path>
+<path d="M70 150 C98 144 130 150 154 168" style="fill:none; stroke: {{accent}}; stroke-width:2.4; stroke-linecap:round"></path>
+<path d="M112 150 C134 156 156 172 166 192" style="fill:none; stroke: {{accent}}; stroke-width:2; stroke-linecap:round"></path>
+<path d="M104 156 C126 164 146 180 156 198" style="fill:none; stroke: {{accent}}; stroke-width:1.4; stroke-dasharray:1 4; stroke-linecap:round"></path>
+<circle cx="140" cy="176" r="3.6" style="fill: {{accent}}"></circle>
+<circle cx="140" cy="176" r="7" style="fill:none; stroke: {{accent}}; stroke-width:1.2"></circle>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isPotli }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 200 260" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block; overflow:visible">
+<defs><linearGradient id="gzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.3"></stop><stop offset="0.25" stop-color="#000" stop-opacity="0"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0.18"></stop><stop offset="1" stop-color="#000" stop-opacity="0.32"></stop></linearGradient></defs>
+<ellipse cx="100" cy="236" rx="60" ry="4.5" fill="#000" fill-opacity="0.16"></ellipse>
+<path d="M56 108 C40 62 160 62 144 108" style="fill:none; stroke: {{accent}}; stroke-width:3; stroke-linecap:round"></path>
+<path d="M56 110 Q40 170 66 222 Q100 238 134 222 Q160 170 144 110 Z" style="fill: {{tone}}"></path>
+<path d="M56 110 Q40 170 66 222 Q100 238 134 222 Q160 170 144 110 Z" fill="url(#gzS)"></path>
+<path d="M56 110 Q70 96 82 108 Q92 96 100 108 Q110 96 118 108 Q130 96 144 110 Z" style="fill: {{tone}}"></path>
+<path d="M56 110 Q70 96 82 108 Q92 96 100 108 Q110 96 118 108 Q130 96 144 110 Z" fill="#000" fill-opacity="0.18"></path>
+<path d="M60 112 Q100 124 140 112" style="fill:none; stroke: {{accent}}; stroke-width:2.2; stroke-linecap:round"></path>
+<g style="fill: {{accent}}; fill-opacity:0.95">
+<path d="M100 206 Q88 190 100 170 Q112 190 100 206 Z"></path>
+<path d="M100 206 Q80 200 76 182 Q94 184 100 206 Z"></path>
+<path d="M100 206 Q120 200 124 182 Q106 184 100 206 Z"></path>
+</g>
+<g style="fill:none; stroke: {{accent}}; stroke-width:1.4; stroke-linecap:round"><path d="M64 150 Q100 160 136 150" style="stroke-dasharray:1 4"></path><path d="M70 214 Q100 224 130 214"></path></g>
+<path d="M100 234 V244" style="fill:none; stroke: {{accent}}; stroke-width:2"></path>
+<path d="M93 244 H107 L109 262 H91 Z" style="fill: {{accent}}"></path>
+<circle cx="100" cy="240" r="3.4" style="fill: {{accent}}"></circle>
+</svg>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"text","default":"lehenga"},"tone":{"editor":"color","default":"#8E1230"},"accent":{"editor":"color","default":"#E3BE6A"},"stroke":{"editor":"text","default":"rgba(255,255,255,0.38)"},"$preview":{"width":200,"height":260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const k = this.props.kind || 'lehenga';
+    return {
+      tone: this.props.tone || '#8E1230',
+      accent: this.props.accent || '#E3BE6A',
+      stroke: this.props.stroke || 'rgba(255,255,255,0.38)',
+      isLehenga: k === 'lehenga',
+      isSaree: k === 'saree',
+      isAnarkali: k === 'anarkali',
+      isSherwani: k === 'sherwani',
+      isBandhgala: k === 'bandhgala',
+      isKurta: k === 'kurta',
+      isNecklace: k === 'necklace',
+      isJhumka: k === 'jhumka',
+      isBangles: k === 'bangles',
+      isJutti: k === 'jutti',
+      isPotli: k === 'potli'
+    };
+  }
+}
+</script>
+</body>
+</html>
