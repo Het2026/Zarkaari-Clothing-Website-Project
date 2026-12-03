@@ -64,6 +64,9 @@ a{color:inherit}
 <button class="util" onClick="{{ goAtelier }}">The atelier</button>
 <button class="util" onClick="{{ goJournal }}">Journal</button>
 <button class="util" onClick="{{ goBoutiques }}">Book a fitting</button>
+<button class="util" onClick="{{ goTrack }}">Track order</button>
+<button class="util" onClick="{{ goGift }}">Gift cards</button>
+<span style="display:inline-flex; align-items:center"><sc-for list="{{currencies}}" as="c" hint-placeholder-count="4"><button class="util" aria-pressed="{{c.on}}" aria-label="Show prices in {{c.label}}" onClick="{{c.pick}}" style="font-weight: {{c.fw}}">{{c.label}}</button></sc-for></span>
 </div>
 </div>
 </div>
@@ -257,6 +260,16 @@ a{color:inherit}
 <h2 class="h2">Plan your wedding wardrobe</h2>
 <p class="body">Tell us who you are dressing and for which ceremony, and we will suggest where to begin.</p>
 </div>
+<div style="display:flex; flex-wrap:wrap; gap:32px 56px; align-items:flex-start; padding:28px; background:#FFFFFF">
+<div style="display:flex; flex-direction:column; gap:10px; flex:0 1 260px">
+<label for="pl-wd" style="font-size:15px; font-weight:500">Your wedding date</label>
+<input id="pl-wd" class="search" type="date" onInput="{{ planDateInput }}">
+<span class="disp" style="font-size:44px; line-height:1.05; font-weight:500">{{planDays}}</span>
+</div>
+<div style="flex:1 1 320px; min-width:0; display:flex; flex-direction:column">
+<sc-for list="{{planMiles}}" as="m" hint-placeholder-count="6"><div style="display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid #E3E3E0; font-size:16px; color: {{m.ink}}"><span>{{m.label}}</span><span style="font-variant-numeric:tabular-nums">{{m.when}}</span></div></sc-for>
+</div>
+</div>
 <div style="display:flex; flex-wrap:wrap; gap:24px 48px">
 <div role="group" aria-label="Who are you dressing" style="display:flex; flex-direction:column; gap:10px">
 <span style="font-size:15px; font-weight:500">I am dressing the</span>
@@ -377,6 +390,157 @@ a{color:inherit}
 </div>
 </section>
 
+<section style="background:#FFFFFF; color:#15151A">
+<div class="wrap sec" style="display:flex; flex-direction:column; gap:40px">
+<h2 class="h2">More ways to shop</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px">
+<button class="reset pick" onClick="{{ goTrousseau }}" style="padding:28px; display:flex; flex-direction:column; gap:10px; min-height:150px"><span class="disp" style="font-size:30px; line-height:1.1; font-weight:500">Trousseau builder</span><span style="font-size:16px; line-height:1.55; color:#4A4D55">Pick an outfit, jewellery and an accessory, and save 8% on the set.</span></button>
+<button class="reset pick" onClick="{{ goGift }}" style="padding:28px; display:flex; flex-direction:column; gap:10px; min-height:150px"><span class="disp" style="font-size:30px; line-height:1.1; font-weight:500">Gift cards</span><span style="font-size:16px; line-height:1.55; color:#4A4D55">Delivered by email, in any of four amounts.</span></button>
+<button class="reset pick" onClick="{{ goFamily }}" style="padding:28px; display:flex; flex-direction:column; gap:10px; min-height:150px"><span class="disp" style="font-size:30px; line-height:1.1; font-weight:500">Family shortlist</span><span style="font-size:16px; line-height:1.55; color:#4A4D55">Save pieces, share the list and let the family vote.</span></button>
+<button class="reset pick" onClick="{{ goVideo }}" style="padding:28px; display:flex; flex-direction:column; gap:10px; min-height:150px"><span class="disp" style="font-size:30px; line-height:1.1; font-weight:500">Video consultation</span><span style="font-size:16px; line-height:1.55; color:#4A4D55">Meet a stylist from home, with fabrics shown on camera.</span></button>
+<button class="reset pick" onClick="{{ goRent }}" style="padding:28px; display:flex; flex-direction:column; gap:10px; min-height:150px"><span class="disp" style="font-size:30px; line-height:1.1; font-weight:500">Rent for guests</span><span style="font-size:16px; line-height:1.55; color:#4A4D55">Rent select anarkalis for three days, cleaning included.</span></button>
+<button class="reset pick" onClick="{{ goTrack }}" style="padding:28px; display:flex; flex-direction:column; gap:10px; min-height:150px"><span class="disp" style="font-size:30px; line-height:1.1; font-weight:500">Track your order</span><span style="font-size:16px; line-height:1.55; color:#4A4D55">Follow your piece from fabric to dispatch.</span></button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isFamily }}" hint-placeholder-val="{{ false }}">
+<section style="background:#FFFFFF; color:#15151A">
+<div class="wrap sec" style="padding-top:clamp(40px,5vw,72px); display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-direction:column; gap:16px; max-width:640px">
+<h1 class="h2" style="font-size:clamp(40px,5vw,72px)">Family shortlist</h1>
+<p class="body">Save pieces with the heart, share the list with your family and keep a tally of who likes what. Votes are kept on this device.</p>
+</div>
+<sc-if value="{{ famEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; align-items:flex-start; gap:20px"><p class="body" style="max-width:46ch">You have not saved any pieces yet. Tap the heart on a piece to add it here.</p><button class="btn-solid" onClick="{{ goShop }}">Shop the collection</button></div>
+</sc-if>
+<sc-if value="{{ famHas }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:32px 24px">
+<sc-for list="{{famItems}}" as="p" hint-placeholder-count="3">
+<div style="display:flex; flex-direction:column; gap:12px; min-width:0">
+<button class="reset" aria-label="View {{p.name}}" onClick="{{p.open}}" style="display:block; width:100%; aspect-ratio:4 / 5; position:relative; background: {{p.tileBg}}"><div style="position:absolute; left:18%; right:18%; top:10%; bottom:10%"><dc-import name="Garment" kind="{{p.kind}}" tone="{{p.tone}}" accent="{{p.acc}}" stroke="{{p.stroke}}" hint-size="100%,100%"></dc-import></div><sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{p.img}}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block"></sc-if></button>
+<span class="disp" style="font-size:24px; line-height:1.15; font-weight:500">{{p.name}}</span>
+<span style="font-size:16px">{{p.priceText}}</span>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<button class="chip" aria-label="Vote yes for {{p.name}}" onClick="{{p.voteUp}}">Love it · {{p.up}}</button>
+<button class="chip" aria-label="Vote no for {{p.name}}" onClick="{{p.voteDown}}">Not for me · {{p.down}}</button>
+</div>
+<button class="reset link" onClick="{{p.remove}}" style="align-self:flex-start">Remove from list</button>
+</div>
+</sc-for>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px; max-width:560px; padding:28px; background:#F4F4F2; box-sizing:border-box">
+<h2 class="disp" style="margin:0; font-size:28px; font-weight:500">Share with family</h2>
+<label for="fam-text" style="font-size:15px; font-weight:500">Message to send</label>
+<textarea id="fam-text" readonly rows="6" style="box-sizing:border-box; width:100%; padding:12px 16px; border:1px solid #8E8E96; background:#FFFFFF; font:400 16px 'Jost',system-ui,sans-serif; color:#15151A">{{shareText}}</textarea>
+<button class="btn-solid" onClick="{{ copyShare }}">Copy the list</button>
+<sc-if value="{{ hasCopied }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0; font-size:15px">{{copied}}</p></sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isTrack }}" hint-placeholder-val="{{ false }}">
+<section style="background:#FFFFFF; color:#15151A">
+<div class="wrap sec" style="padding-top:clamp(40px,5vw,72px); display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-direction:column; gap:16px; max-width:640px">
+<h1 class="h2" style="font-size:clamp(40px,5vw,72px)">Track your order</h1>
+<p class="body">Enter the order number from your confirmation, such as ZK-123456. Orders are made by hand, so each stage can take several days.</p>
+</div>
+<div style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; max-width:560px">
+<div class="field"><label for="tr-id">Order number</label><input id="tr-id" type="text" placeholder="ZK-123456" autocomplete="off"></div>
+<button class="btn-solid" onClick="{{ trackGo }}">Track order</button>
+</div>
+<sc-if value="{{ hasTrackError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; font-size:15px; color:#A3162F">{{trackError}}</p></sc-if>
+<sc-if value="{{ hasTrack }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-direction:column; gap:24px; max-width:640px">
+<div style="display:flex; flex-direction:column; gap:6px"><h2 class="disp" style="margin:0; font-size:34px; font-weight:500">Order {{trackId}}</h2><p style="margin:0; font-size:17px">{{trackStatus}}</p></div>
+<div style="display:flex; flex-direction:column">
+<sc-for list="{{trackStages}}" as="t" hint-placeholder-count="6">
+<div style="display:flex; gap:16px; padding:16px 0; border-top:1px solid #D9D9DD">
+<span aria-hidden="true" style="flex:none; width:20px; height:20px; border-radius:50%; margin-top:2px; box-sizing:border-box; background: {{t.dot}}; border:2px solid {{t.ring}}"></span>
+<div style="display:flex; flex-direction:column; gap:2px; min-width:0"><span style="font-size:18px; font-weight:500; color: {{t.ink}}">{{t.title}} <span style="font-size:14px; font-weight:400">{{t.tag}}</span></span><span style="font-size:15px; color:#4A4D55">{{t.sub}}</span></div>
+</div>
+</sc-for>
+</div>
+<p style="margin:0; font-size:14px; color:#5B5F66">This is a demonstration store, so the stage shown is illustrative.</p>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isGift }}" hint-placeholder-val="{{ false }}">
+<section style="background:#FFFFFF; color:#15151A">
+<div class="wrap sec" style="padding-top:clamp(40px,5vw,72px); display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-direction:column; gap:16px; max-width:640px">
+<h1 class="h2" style="font-size:clamp(40px,5vw,72px)">Gift cards</h1>
+<p class="body">Give a gift card for a trousseau, a fitting or a first piece. It is delivered by email, and the recipient chooses what to buy.</p>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:40px 56px; align-items:flex-start">
+<div style="flex:1 1 300px; min-width:0; max-width:420px; aspect-ratio:8 / 5; display:flex; flex-direction:column; justify-content:space-between; padding:28px; box-sizing:border-box; background:linear-gradient(135deg,#43101C,#8E1230 70%,#B58A2E); color:#F3E3C8">
+<span class="disp" style="font-size:26px; letter-spacing:0.3em">ZARKAARI</span>
+<div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:14px; letter-spacing:0.08em">GIFT CARD</span><span class="disp" style="font-size:48px; line-height:1">{{giftText}}</span></div>
+</div>
+<div style="flex:1 1 340px; min-width:0; max-width:520px; display:flex; flex-direction:column; gap:20px">
+<div role="group" aria-label="Amount" style="display:flex; flex-direction:column; gap:10px"><span style="font-size:15px; font-weight:500">Amount</span>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><sc-for list="{{giftAmts}}" as="g" hint-placeholder-count="4"><button class="chip" aria-pressed="{{g.on}}" onClick="{{g.pick}}">{{g.label}}</button></sc-for></div></div>
+<div class="field"><label for="gf-name">Recipient name</label><input id="gf-name" type="text"></div>
+<div class="field"><label for="gf-email">Recipient email</label><input id="gf-email" type="email"></div>
+<div class="field"><label for="gf-msg">Message (optional)</label><input id="gf-msg" type="text" maxlength="120"></div>
+<sc-if value="{{ hasGiftError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; font-size:15px; color:#A3162F">{{giftError}}</p></sc-if>
+<button class="btn-solid" onClick="{{ giftAdd }}" style="width:100%">Add gift card to bag</button>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isTrousseau }}" hint-placeholder-val="{{ false }}">
+<section style="background:#FFFFFF; color:#15151A">
+<div class="wrap sec" style="padding-top:clamp(40px,5vw,72px); display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-direction:column; gap:16px; max-width:640px">
+<h1 class="h2" style="font-size:clamp(40px,5vw,72px)">Trousseau builder</h1>
+<p class="body">Choose an outfit, a piece of jewellery and an accessory. Bring all three together and take 8% off the set.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px"><h2 class="disp" style="margin:0; font-size:28px; font-weight:500">1. The outfit</h2>
+<div style="display:flex; gap:12px; overflow-x:auto; padding-bottom:8px">
+<sc-for list="{{tOutfits}}" as="m" hint-placeholder-count="6">
+<button class="reset pick" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="flex:none; width:132px; display:flex; flex-direction:column; gap:6px; padding:8px; box-sizing:border-box">
+<span style="display:block; width:100%; aspect-ratio:4 / 5; position:relative; background: {{m.tileBg}}"><div style="position:absolute; left:18%; right:18%; top:10%; bottom:10%"><dc-import name="Garment" kind="{{m.kind}}" tone="{{m.tone}}" accent="{{m.acc}}" stroke="{{m.stroke}}" hint-size="100%,100%"></dc-import></div><sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{m.img}}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block"></sc-if></span>
+<span style="font-size:14px; line-height:1.25">{{m.name}}</span><span style="font-size:14px; color:#4A4D55">{{m.priceText}}</span>
+</button>
+</sc-for>
+</div></div>
+<div style="display:flex; flex-direction:column; gap:12px"><h2 class="disp" style="margin:0; font-size:28px; font-weight:500">2. The jewellery</h2>
+<div style="display:flex; gap:12px; overflow-x:auto; padding-bottom:8px">
+<sc-for list="{{tJewels}}" as="m" hint-placeholder-count="6">
+<button class="reset pick" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="flex:none; width:132px; display:flex; flex-direction:column; gap:6px; padding:8px; box-sizing:border-box">
+<span style="display:block; width:100%; aspect-ratio:4 / 5; position:relative; background: {{m.tileBg}}"><div style="position:absolute; left:18%; right:18%; top:10%; bottom:10%"><dc-import name="Garment" kind="{{m.kind}}" tone="{{m.tone}}" accent="{{m.acc}}" stroke="{{m.stroke}}" hint-size="100%,100%"></dc-import></div><sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{m.img}}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block"></sc-if></span>
+<span style="font-size:14px; line-height:1.25">{{m.name}}</span><span style="font-size:14px; color:#4A4D55">{{m.priceText}}</span>
+</button>
+</sc-for>
+</div></div>
+<div style="display:flex; flex-direction:column; gap:12px"><h2 class="disp" style="margin:0; font-size:28px; font-weight:500">3. The accessory</h2>
+<div style="display:flex; gap:12px; overflow-x:auto; padding-bottom:8px">
+<sc-for list="{{tAccs}}" as="m" hint-placeholder-count="6">
+<button class="reset pick" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="flex:none; width:132px; display:flex; flex-direction:column; gap:6px; padding:8px; box-sizing:border-box">
+<span style="display:block; width:100%; aspect-ratio:4 / 5; position:relative; background: {{m.tileBg}}"><div style="position:absolute; left:18%; right:18%; top:10%; bottom:10%"><dc-import name="Garment" kind="{{m.kind}}" tone="{{m.tone}}" accent="{{m.acc}}" stroke="{{m.stroke}}" hint-size="100%,100%"></dc-import></div><sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{m.img}}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block"></sc-if></span>
+<span style="font-size:14px; line-height:1.25">{{m.name}}</span><span style="font-size:14px; color:#4A4D55">{{m.priceText}}</span>
+</button>
+</sc-for>
+</div></div>
+<div style="display:flex; flex-direction:column; gap:14px; max-width:520px; padding:28px; background:#F4F4F2; box-sizing:border-box">
+<h2 class="disp" style="margin:0; font-size:30px; font-weight:500">Your trousseau set</h2>
+<sc-for list="{{tSummary}}" as="r" hint-placeholder-count="3"><div style="display:flex; justify-content:space-between; gap:16px; font-size:16px"><span style="min-width:0">{{r.name}}</span><span style="font-variant-numeric:tabular-nums">{{r.price}}</span></div></sc-for>
+<div style="display:flex; justify-content:space-between; font-size:16px; padding-top:12px; border-top:1px solid #C9C9CE"><span>Set saving (8%)</span><span style="font-variant-numeric:tabular-nums">−{{tSave}}</span></div>
+<div style="display:flex; justify-content:space-between; font-size:20px; font-weight:500"><span>Total</span><span style="font-variant-numeric:tabular-nums">{{tTotal}}</span></div>
+<button class="btn-solid" onClick="{{ tAdd }}" style="width:100%">Add the set to bag</button>
+</div>
+</div>
+</section>
 </sc-if>
 
 <sc-if value="{{ isShop }}" hint-placeholder-val="{{ false }}">
@@ -478,15 +642,45 @@ a{color:inherit}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ psized }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Buy or rent" style="display:flex; flex-direction:column; gap:10px">
+<span style="font-size:15px; font-weight:500">Buy or rent</span>
+<div style="display:flex; flex-wrap:wrap; gap:8px"><sc-for list="{{buyModes}}" as="m" hint-placeholder-count="2"><button class="chip" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+<p style="margin:0; font-size:14px; color:#4A4D55">Rentals are for three days, with cleaning included.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px">
+<button class="reset link" aria-expanded="{{sgOpen}}" onClick="{{sgToggle}}" style="align-self:flex-start">{{sgLabel}}</button>
+<sc-if value="{{ sgOpen }}" hint-placeholder-val="{{ false }}">
+<div style="padding:20px; background:#F4F4F2; display:flex; flex-direction:column; gap:14px">
+<div role="group" aria-label="Units" style="display:flex; gap:8px"><sc-for list="{{sgUnits}}" as="u" hint-placeholder-count="2"><button class="chip" aria-pressed="{{u.on}}" onClick="{{u.pick}}">{{u.label}}</button></sc-for></div>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; font-size:14px; font-weight:500"><span>{{sgH1}}</span><span>{{sgH2}}</span><span>{{sgH3}}</span><span>{{sgH4}}</span></div>
+<sc-for list="{{sgRows}}" as="r" hint-placeholder-count="5"><div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; font-size:15px; padding-top:6px; border-top:1px solid #D9D9DD"><span style="font-weight:500">{{r.c1}}</span><span>{{r.c2}}</span><span>{{r.c3}}</span><span>{{r.c4}}</span></div></sc-for>
+<p style="margin:0; font-size:14px; line-height:1.55; color:#4A4D55">To measure: keep the tape level and snug, not tight. Measure the fullest part of the chest or bust, the narrowest part of the waist, and the fullest part of the hip. Between sizes, choose the larger size or Made to measure.</p>
+</div>
+</sc-if>
+</div>
+</sc-if>
 <div style="display:flex; flex-direction:column; gap:8px; padding:20px; background:#F4F4F2">
 <label for="wd" style="font-size:15px; font-weight:500">Wedding date</label>
 <input id="wd" class="search" type="date" onInput="{{ wedInput }}" style="max-width:260px">
 <sc-if value="{{ hasWedMsg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0; font-size:15px; line-height:1.55; color:#2F3138">{{wedMsg}}</p></sc-if>
 </div>
 <div style="display:flex; flex-direction:column; gap:12px">
-<button class="btn-solid" onClick="{{ addToBag }}" style="width:100%">Add to bag</button>
+<button class="btn-solid" onClick="{{ addToBag }}" style="width:100%">{{addLabel}}</button>
 <button class="btn-line" onClick="{{ saveToggle }}" style="width:100%">{{saveLabel}}</button>
 <button class="reset link" onClick="{{ goBoutiques }}" style="align-self:flex-start">Book a fitting</button>
+</div>
+<div style="display:flex; flex-direction:column; gap:12px; padding:20px; background:#F4F4F2">
+<button class="reset link" aria-expanded="{{swOpen}}" onClick="{{swToggle}}" style="align-self:flex-start">Request a fabric swatch</button>
+<sc-if value="{{ swOpen }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ swDone }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0; font-size:15px; line-height:1.55">{{swDoneText}}</p></sc-if>
+<sc-if value="{{ swNotDone }}" hint-placeholder-val="{{ true }}">
+<div class="field"><label for="sw-name">Full name</label><input id="sw-name" type="text" autocomplete="name"></div>
+<div class="field"><label for="sw-pin">PIN code</label><input id="sw-pin" type="text" inputmode="numeric" autocomplete="postal-code"></div>
+<sc-if value="{{ hasSwErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; font-size:15px; color:#A3162F">{{swErr}}</p></sc-if>
+<button class="btn-line" onClick="{{ swSend }}">Send me a swatch</button>
+</sc-if>
+</sc-if>
 </div>
 <div style="display:flex; flex-direction:column; border-bottom:1px solid #D9D9DD">
 <sc-for list="{{accs}}" as="a" hint-placeholder-count="4">
@@ -499,6 +693,26 @@ a{color:inherit}
 </div>
 </sc-for>
 </div>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:24px; max-width:760px">
+<h2 class="h2" style="font-size:clamp(30px,3.4vw,44px)">Reviews</h2>
+<p class="body" style="font-size:16px">{{rvSummary}}</p>
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="2">
+<article style="display:flex; flex-wrap:wrap; gap:16px 24px; padding:20px 0; border-top:1px solid #D9D9DD">
+<div style="flex:1 1 320px; min-width:0; display:flex; flex-direction:column; gap:6px"><span style="font-size:18px; letter-spacing:0.1em; color:#B58A2E">{{r.stars}}</span><span style="font-size:16px; line-height:1.6">{{r.text}}</span><span style="font-size:14px; color:#5B5F66">{{r.name}} · {{r.date}}</span></div>
+<sc-if value="{{ r.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{r.photo}}" alt="Photo shared by {{r.name}}" style="flex:none; width:120px; height:150px; object-fit:cover"></sc-if>
+</article>
+</sc-for>
+<div style="display:flex; flex-direction:column; gap:16px; padding:28px; background:#F4F4F2">
+<h3 class="disp" style="margin:0; font-size:28px; font-weight:500">Write a review</h3>
+<div role="group" aria-label="Rating" style="display:flex; flex-wrap:wrap; gap:8px"><sc-for list="{{rvChips}}" as="c" hint-placeholder-count="5"><button class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div class="field"><label for="rv-name">Your name</label><input id="rv-name" type="text" autocomplete="name"></div>
+<div class="field"><label for="rv-text">Your review</label><input id="rv-text" type="text"></div>
+<div class="field"><label for="rv-photo">Add a photo (optional)</label><input id="rv-photo" type="file" accept="image/*" style="height:auto; padding:12px 16px"></div>
+<sc-if value="{{ hasRvErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; font-size:15px; color:#A3162F">{{rvErr}}</p></sc-if>
+<sc-if value="{{ rvDone }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0; font-size:15px">Thank you. Your review is on this page.</p></sc-if>
+<button class="btn-solid" onClick="{{ rvSubmit }}" style="align-self:flex-start">Post review</button>
 </div>
 </div>
 <div style="display:flex; flex-direction:column; gap:32px">
@@ -562,6 +776,8 @@ a{color:inherit}
 <div style="flex:1 1 300px; min-width:0; max-width:420px; display:flex; flex-direction:column; gap:20px; padding:28px; background:#F4F4F2; box-sizing:border-box">
 <h2 class="disp" style="margin:0; font-size:30px; font-weight:500">Order summary</h2>
 <div style="display:flex; justify-content:space-between; font-size:16px"><span>Subtotal</span><span style="font-variant-numeric:tabular-nums">{{subtotalText}}</span></div>
+<sc-if value="{{ hasDiscount }}" hint-placeholder-val="{{ false }}"><div style="display:flex; justify-content:space-between; font-size:16px; color:#1F6B3A"><span>Trousseau set saving (8%)</span><span style="font-variant-numeric:tabular-nums">−{{discountText}}</span></div></sc-if>
+<p style="margin:0; font-size:14px; line-height:1.5; color:#4A4D55">{{bundleHint}}</p>
 <div style="display:flex; justify-content:space-between; font-size:16px"><span>Delivery</span><span>Complimentary</span></div>
 <div style="display:flex; justify-content:space-between; font-size:20px; font-weight:500; padding-top:16px; border-top:1px solid #C9C9CE"><span>Total</span><span style="font-variant-numeric:tabular-nums">{{totalText}}</span></div>
 <button class="btn-solid" onClick="{{ goCheckout }}" style="width:100%">Go to checkout</button>
@@ -617,6 +833,7 @@ a{color:inherit}
 <span style="font-variant-numeric:tabular-nums">{{l.total}}</span>
 </div>
 </sc-for>
+<sc-if value="{{ hasDiscount }}" hint-placeholder-val="{{ false }}"><div style="display:flex; justify-content:space-between; font-size:16px; padding-top:12px; border-top:1px solid #C9C9CE; color:#1F6B3A"><span>Trousseau set saving (8%)</span><span style="font-variant-numeric:tabular-nums">−{{discountText}}</span></div></sc-if>
 <div style="display:flex; justify-content:space-between; font-size:16px; padding-top:12px; border-top:1px solid #C9C9CE"><span>Delivery</span><span>Complimentary</span></div>
 <div style="display:flex; justify-content:space-between; font-size:20px; font-weight:500"><span>Total</span><span style="font-variant-numeric:tabular-nums">{{totalText}}</span></div>
 <sc-if value="{{ hasFormError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; font-size:15px; color:#A3162F">{{formError}}</p></sc-if>
@@ -639,6 +856,7 @@ a{color:inherit}
 <div style="display:flex; flex-wrap:wrap; gap:12px">
 <button class="btn-light" onClick="{{ goShop }}">Continue shopping</button>
 <button class="btn-light" onClick="{{ goBoutiques }}" style="background:transparent; color:#F3E3C8">Book a fitting</button>
+<button class="btn-light" onClick="{{ goTrackOrder }}" style="background:transparent; color:#F3E3C8">Track this order</button>
 </div>
 </div>
 </section>
@@ -728,14 +946,15 @@ a{color:inherit}
 </sc-for>
 </div>
 <div style="flex:1 1 340px; min-width:0; max-width:520px; display:flex; flex-direction:column; gap:20px; padding:32px; background:#F4F4F2; box-sizing:border-box">
-<h2 class="disp" style="margin:0; font-size:32px; font-weight:500">Book a fitting in {{bookedCity}}</h2>
-<sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0; font-size:17px; line-height:1.6">Your fitting request for {{bookedCity}} has been received. A stylist will confirm a time by email within one working day.</p></sc-if>
+<h2 class="disp" style="margin:0; font-size:32px; font-weight:500">{{bookTitle}}</h2>
+<div role="group" aria-label="Appointment type" style="display:flex; flex-wrap:wrap; gap:8px"><sc-for list="{{bookModes}}" as="m" hint-placeholder-count="2"><button class="chip" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+<sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0; font-size:17px; line-height:1.6">{{bookedText}}</p></sc-if>
 <sc-if value="{{ notBooked }}" hint-placeholder-val="{{ true }}">
 <div class="field"><label for="bk-name">Full name</label><input id="bk-name" type="text" autocomplete="name"></div>
 <div class="field"><label for="bk-email">Email address</label><input id="bk-email" type="email" autocomplete="email"></div>
 <div class="field"><label for="bk-date">Preferred date</label><input id="bk-date" type="date"></div>
 <sc-if value="{{ hasBookError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; font-size:15px; color:#A3162F">{{bookError}}</p></sc-if>
-<button class="btn-solid" onClick="{{ book }}" style="width:100%">Request a fitting</button>
+<button class="btn-solid" onClick="{{ book }}" style="width:100%">{{bookBtn}}</button>
 </sc-if>
 </div>
 </div>
@@ -791,6 +1010,10 @@ a{color:inherit}
 <button class="flink" onClick="{{ goAtelier }}">Made to measure</button>
 <button class="flink" onClick="{{ goBag }}">Your bag</button>
 <button class="flink" onClick="{{ goWish }}">Saved pieces</button>
+<button class="flink" onClick="{{ goFamily }}">Family shortlist</button>
+<button class="flink" onClick="{{ goTrack }}">Track order</button>
+<button class="flink" onClick="{{ goGift }}">Gift cards</button>
+<button class="flink" onClick="{{ goTrousseau }}">Trousseau builder</button>
 </div>
 </div>
 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; padding-top:24px; border-top:1px solid #2A2D34; font-size:14px">
@@ -799,6 +1022,8 @@ a{color:inherit}
 </div>
 </div>
 </footer>
+
+<a href="https://wa.me/?text=Hello%20Zarkaari%2C%20I%20would%20like%20help%20choosing%20an%20outfit" target="_blank" rel="noopener" aria-label="Chat with a stylist on WhatsApp" style="position:fixed; right:max(16px, env(safe-area-inset-right, 0px)); bottom:max(16px, env(safe-area-inset-bottom, 0px)); z-index:50; display:flex; align-items:center; gap:8px; height:52px; padding:0 20px; border-radius:26px; background:#1F8F4E; color:#FFFFFF; font-size:15px; font-weight:500; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" style="fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round"><path d="M4 20l1.3-4.2A8 8 0 1112 20a8 8 0 01-3.8-1z"></path></svg><span>Chat with a stylist</span></a>
 
 </div>
 </x-dc>
@@ -829,8 +1054,15 @@ class Component extends DCLogic {
     const role = st.role ?? 'Bride';
     const planOcc = st.planOcc ?? 'Wedding';
     const wed = st.wed ?? '';
+    const rent = !!st.rent;
+    const votes = st.votes ?? {};
+    const allReviews = st.reviews ?? {};
+    const bkMode = st.bkMode ?? 'visit';
 
-    const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+    const ccy = st.cur ?? 'INR';
+    const RATES = { INR: 1, USD: 0.012, GBP: 0.0095, AED: 0.044 };
+    const SYMS = { INR: '₹', USD: '$', GBP: '£', AED: 'AED ' };
+    const inr = (n) => (ccy === 'INR' ? '₹' + Number(n).toLocaleString('en-IN') : SYMS[ccy] + Math.round(Number(n) * RATES[ccy]).toLocaleString('en-US'));
     const rgb = (hex) => { const h = hex.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
     const lum = (hex) => { const c = rgb(hex); return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; };
     const rgba = (hex, a) => { const c = rgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
@@ -927,14 +1159,15 @@ class Component extends DCLogic {
     const clearQ = () => { try { const el = document.getElementById('shop-q'); if (el) el.value = ''; } catch (e) { /* ignore */ } };
     const nav = (v, extra) => () => { clearQ(); this.setState(Object.assign({ view: v, toast: '', q: '', wed: '', formError: '', bookError: '' }, extra || {}), toTop); };
     const shopNav = (c, o) => nav('shop', { cat: c || 'All', occ: o || 'All' });
-    const open = (id) => () => this.setState({ view: 'product', pid: id, size: 'M', acc: 0, gal: 0, toast: '' }, toTop);
+    const open = (id) => () => this.setState({ view: 'product', pid: id, size: 'M', acc: 0, gal: 0, toast: '', rent: false, swOpen: false, swDone: false, swErr: '', sgOpen: false, rvErr: '', rvDone: false }, toTop);
     const bagNow = () => (this.state && this.state.bag) || [];
     const sizeNow = () => (this.state && this.state.size) || 'M';
-    const bagWith = (id, sz) => {
+    const bagWith = (id, sz, rentIt) => {
       const pickSize = byId(id).sized ? sz : 'One size';
+      const asRent = !!rentIt && byId(id).sized;
       const b = bagNow().map((l) => Object.assign({}, l));
-      const ix = b.findIndex((l) => l.id === id && l.size === pickSize);
-      if (ix >= 0) b[ix].qty += 1; else b.push({ id: id, size: pickSize, qty: 1 });
+      const ix = b.findIndex((l) => l.id === id && l.size === pickSize && !!l.rent === asRent);
+      if (ix >= 0) b[ix].qty += 1; else b.push({ id: id, size: pickSize, qty: 1, rent: asRent });
       return b;
     };
     const toggleWish = (id) => () => {
@@ -1024,7 +1257,21 @@ class Component extends DCLogic {
 
     // Counts and bag
     const count = bag.reduce((s, l) => s + l.qty, 0);
-    const subtotal = bag.reduce((s, l) => s + byId(l.id).price * l.qty, 0);
+    const pOfLine = (l) => {
+      if (l.id === 'gift') return { name: 'Zarkaari gift card', price: l.amt, kind: 'potli', fill: '#43101C', acc: '#E3BE6A', line: 'rgba(255,255,255,0.38)', tileBg: 'linear-gradient(135deg,#43101C,#8E1230)', img: '', hasImg: false, id: 'gift', cat: 'Gift' };
+      const p = byId(l.id);
+      return l.rent ? Object.assign({}, p, { name: p.name + ' (3-day rental)', price: Math.round(p.price * 0.15 / 1000) * 1000 }) : p;
+    };
+    const subtotal = bag.reduce((s, l) => s + pOfLine(l).price * l.qty, 0);
+    const bagCats = bag.map((l) => pOfLine(l).cat);
+    const hasOutfit = bagCats.some((c) => ['Lehengas', 'Sarees', 'Anarkalis', 'Sherwanis', 'Kurta sets'].indexOf(c) >= 0);
+    const hasJewel = bagCats.indexOf('Jewellery') >= 0;
+    const hasAccBag = bagCats.indexOf('Accessories') >= 0;
+    const bundleOn = hasOutfit && hasJewel && hasAccBag;
+    const discount = bundleOn ? Math.round(subtotal * 0.08) : 0;
+    const total = subtotal - discount;
+    const bundleMissing = [!hasOutfit ? 'an outfit' : '', !hasJewel ? 'jewellery' : '', !hasAccBag ? 'an accessory' : ''].filter(Boolean);
+    const bundleHint = bundleOn ? 'Your trousseau set saving is applied.' : 'Add ' + bundleMissing.join(', ').replace(/, ([^,]*)$/, ' and $1') + ' to take 8% off the set.';
     const changeQty = (i, d) => {
       const b = bagNow().map((l) => Object.assign({}, l));
       if (!b[i]) return;
@@ -1033,12 +1280,12 @@ class Component extends DCLogic {
       this.setState({ bag: b });
     };
     const lines = bag.map((l, i) => {
-      const p = byId(l.id);
+      const p = pOfLine(l);
       return {
         name: p.name, qty: l.qty, unit: inr(p.price), total: inr(p.price * l.qty),
-        sizeText: l.size === 'One size' ? 'One size' : l.size === 'Made to measure' ? 'Made to measure' : 'Size ' + l.size,
+        sizeText: l.id === 'gift' ? 'For ' + (l.to || 'a loved one') : l.size === 'One size' ? 'One size' : l.size === 'Made to measure' ? 'Made to measure' : 'Size ' + l.size,
         kind: p.kind, tone: p.fill, acc: p.acc, stroke: p.line, tileBg: p.tileBg, img: p.img, hasImg: p.hasImg,
-        minus: () => changeQty(i, -1), plus: () => changeQty(i, 1), remove: () => changeQty(i, -999), open: open(p.id)
+        minus: () => changeQty(i, -1), plus: () => changeQty(i, 1), remove: () => changeQty(i, -999), open: l.id === 'gift' ? nav('gift') : open(p.id)
       };
     });
 
@@ -1094,6 +1341,162 @@ class Component extends DCLogic {
     });
     const boutiques = BQ.map((b, i) => ({ city: b.city, area: b.area, hours: b.hours, note: b.note, on: bk === i, pick: () => this.setState({ bk: i, booked: false, bookError: '' }) }));
 
+    // Currency, buy or rent
+    const currencies = ['INR', 'USD', 'GBP', 'AED'].map((c) => ({ label: c, on: ccy === c, fw: ccy === c ? '600' : '400', pick: () => this.setState({ cur: c }) }));
+    const rentPrice = Math.round(pp.price * 0.15 / 1000) * 1000;
+    const buyModes = [['Buy · ' + inr(pp.price), false], ['Rent 3 days · ' + inr(rentPrice), true]].map((m) => ({ label: m[0], on: rent === m[1], pick: () => this.setState({ rent: m[1] }) }));
+    const addLabel = rent && pp.sized ? 'Add rental to bag' : 'Add to bag';
+
+    // Size guide
+    const sgOpen = !!st.sgOpen;
+    const sgUnit = st.sgUnit ?? 'in';
+    const men = ['sherwani', 'bandhgala', 'kurta'].indexOf(pp.kind) >= 0;
+    const sgBase = men
+      ? [['XS', 36, 30, 16], ['S', 38, 32, 16.5], ['M', 40, 34, 17], ['L', 42, 36, 17.5], ['XL', 44, 38, 18]]
+      : [['XS', 32, 26, 35], ['S', 34, 28, 37], ['M', 36, 30, 39], ['L', 38, 32, 41], ['XL', 40, 34, 43]];
+    const cv = (n) => (sgUnit === 'cm' ? String(Math.round(n * 2.54)) : String(n));
+    const sgRows = sgBase.map((r) => ({ c1: r[0], c2: cv(r[1]), c3: cv(r[2]), c4: cv(r[3]) }));
+    const sgHeads = men ? ['Size', 'Chest', 'Waist', 'Shoulder'] : ['Size', 'Bust', 'Waist', 'Hip'];
+    const sgUnits = [['in', 'Inches'], ['cm', 'Centimetres']].map((u) => ({ label: u[1], on: sgUnit === u[0], pick: () => this.setState({ sgUnit: u[0] }) }));
+
+    // Swatch request
+    const swOpen = !!st.swOpen;
+    const swDone = !!st.swDone;
+    const swSend = () => {
+      const val = (id) => { try { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; } catch (e) { return ''; } };
+      if (!val('sw-name') || !/^\d{6}$/.test(val('sw-pin'))) { this.setState({ swErr: 'Enter your name and a six digit PIN code.' }); return; }
+      this.setState({ swDone: true, swErr: '', swPin: val('sw-pin') });
+    };
+
+    // Reviews
+    const rvRating = st.rvRating ?? 5;
+    const myReviews = allReviews[pp.id] || [];
+    const reviews = myReviews.map((r) => ({ stars: '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating), text: r.text, name: r.name, date: r.date, photo: r.photo, hasPhoto: !!r.photo }));
+    const rvAvg = myReviews.length ? (myReviews.reduce((s, r) => s + r.rating, 0) / myReviews.length).toFixed(1) : '';
+    const rvSummary = myReviews.length ? rvAvg + ' out of 5, from ' + myReviews.length + (myReviews.length === 1 ? ' review' : ' reviews') + ' on this device.' : 'No reviews yet. Be the first to share how this piece looked and fitted. Reviews you post are kept on this device.';
+    const rvChips = [5, 4, 3, 2, 1].map((n) => ({ label: n + (n === 1 ? ' star' : ' stars'), on: rvRating === n, pick: () => this.setState({ rvRating: n }) }));
+    const rvSubmit = () => {
+      const val = (id) => { try { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; } catch (e) { return ''; } };
+      const name = val('rv-name');
+      const text = val('rv-text');
+      if (!name || !text) { this.setState({ rvErr: 'Enter your name and a few words about the piece.', rvDone: false }); return; }
+      const pidNow = pp.id;
+      const add = (photo) => {
+        const all = Object.assign({}, (this.state && this.state.reviews) || {});
+        const arr = (all[pidNow] || []).slice();
+        arr.unshift({ name: name, text: text, rating: (this.state && this.state.rvRating) || 5, photo: photo || '', date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) });
+        all[pidNow] = arr;
+        this.setState({ reviews: all, rvErr: '', rvDone: true });
+        try { ['rv-name', 'rv-text', 'rv-photo'].forEach((id) => { const e = document.getElementById(id); if (e) e.value = ''; }); } catch (x) { /* ignore */ }
+      };
+      let f = null;
+      try { const el = document.getElementById('rv-photo'); f = el && el.files && el.files[0]; } catch (x) { f = null; }
+      if (f) {
+        if (f.size > 4000000) { this.setState({ rvErr: 'Choose a photo under 4 MB.', rvDone: false }); return; }
+        const rd = new FileReader();
+        rd.onload = () => add(String(rd.result));
+        rd.onerror = () => add('');
+        rd.readAsDataURL(f);
+      } else add('');
+    };
+
+    // Family shortlist
+    const vote = (id, t) => () => {
+      const v = Object.assign({}, (this.state && this.state.votes) || {});
+      const c0 = Object.assign({ up: 0, down: 0 }, v[id]);
+      c0[t] += 1;
+      v[id] = c0;
+      this.setState({ votes: v });
+    };
+    const famItems = wish.map(byId).map((p) => {
+      const v = votes[p.id] || { up: 0, down: 0 };
+      return Object.assign(card(p), { up: v.up, down: v.down, voteUp: vote(p.id, 'up'), voteDown: vote(p.id, 'down'), remove: toggleWish(p.id) });
+    });
+    const shareText = 'My Zarkaari shortlist:\n' + wish.map((id) => '• ' + byId(id).name + ', ' + inr(byId(id).price)).join('\n') + '\n\nWhich one should I choose?';
+    const copyShare = () => {
+      const ok = () => this.setState({ copied: 'Copied. Paste it into WhatsApp or a message.' });
+      const fail = () => this.setState({ copied: 'Select the message above and copy it.' });
+      try { navigator.clipboard.writeText(shareText).then(ok, fail); } catch (e) { fail(); }
+    };
+
+    // Order tracking
+    const trackId = st.trackId ?? '';
+    const STAGES = [['Order confirmed', 'We have your order and your details.'], ['Fabric and design set', 'The cloth is chosen and the pattern is cut.'], ['Hand embroidery', 'Zardozi and other hand work on the frame.'], ['Stitching and fitting', 'The garment is stitched and checked on a form.'], ['Quality check', 'Final inspection, steaming and packing.'], ['Dispatched', 'On its way, with tracking sent by email.']];
+    const trackIdx = trackId ? 1 + (trackId.replace(/\D/g, '').split('').reduce((a, c) => a + Number(c), 0) % 5) : 0;
+    const trackStages = STAGES.map((t, i) => ({
+      title: t[0], sub: t[1], tag: i < trackIdx ? 'Done' : i === trackIdx ? 'In progress' : 'Next',
+      dot: i < trackIdx ? '#1F6B3A' : i === trackIdx ? '#B58A2E' : '#FFFFFF', ring: i <= trackIdx ? (i < trackIdx ? '#1F6B3A' : '#B58A2E') : '#C9C9CE', ink: i <= trackIdx ? '#15151A' : '#7A7D85'
+    }));
+    const trackGo = () => {
+      let v = '';
+      try { const el = document.getElementById('tr-id'); v = el ? String(el.value || '').trim().toUpperCase() : ''; } catch (e) { v = ''; }
+      if (!/^ZK-\d{6}$/.test(v)) { this.setState({ trackError: 'Enter an order number like ZK-123456.', trackId: '' }); return; }
+      this.setState({ trackId: v, trackError: '' });
+    };
+
+    // Gift cards
+    const giftAmt = st.giftAmt ?? 25000;
+    const giftAmts = [10000, 25000, 50000, 100000].map((a) => ({ label: inr(a), on: giftAmt === a, pick: () => this.setState({ giftAmt: a }) }));
+    const giftAdd = () => {
+      const val = (id) => { try { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; } catch (e) { return ''; } };
+      if (!val('gf-name') || val('gf-email').indexOf('@') < 1) { this.setState({ giftError: 'Enter the recipient name and a valid email address.' }); return; }
+      const b = bagNow().map((l) => Object.assign({}, l));
+      b.push({ id: 'gift', size: 'Gift', qty: 1, amt: giftAmt, to: val('gf-name') });
+      this.setState({ bag: b, view: 'bag', giftError: '', toast: '' }, toTop);
+    };
+
+    // Trousseau builder
+    const tSel = st.tSel ?? {};
+    const outfitsAll = P.filter((x) => x.cat === 'Lehengas' || x.cat === 'Sarees').slice(0, 12);
+    const jewelsAll = P.filter((x) => x.cat === 'Jewellery').slice(0, 10);
+    const accsAll = P.filter((x) => x.cat === 'Accessories').slice(0, 10);
+    const tOut = byId(tSel.o || outfitsAll[0].id);
+    const tJew = byId(tSel.j || jewelsAll[0].id);
+    const tAc = byId(tSel.a || accsAll[0].id);
+    const mk = (arr, key, selId) => arr.map((p) => Object.assign({}, card(p), { on: selId === p.id, pick: () => this.setState({ tSel: Object.assign({}, (this.state && this.state.tSel) || {}, { [key]: p.id }) }) }));
+    const tOutfits = mk(outfitsAll, 'o', tOut.id);
+    const tJewels = mk(jewelsAll, 'j', tJew.id);
+    const tAccs = mk(accsAll, 'a', tAc.id);
+    const tSum = tOut.price + tJew.price + tAc.price;
+    const tSave = Math.round(tSum * 0.08);
+    const tSummary = [tOut, tJew, tAc].map((p) => ({ name: p.name, price: inr(p.price) }));
+    const tAdd = () => {
+      let b = bagNow().map((l) => Object.assign({}, l));
+      const push = (id) => {
+        const p = byId(id);
+        const sz = p.sized ? 'M' : 'One size';
+        const ix = b.findIndex((l) => l.id === id && l.size === sz && !l.rent);
+        if (ix >= 0) b[ix].qty += 1; else b.push({ id: id, size: sz, qty: 1, rent: false });
+      };
+      push(tOut.id); push(tJew.id); push(tAc.id);
+      this.setState({ bag: b, view: 'bag', toast: '' }, toTop);
+    };
+
+    // Video or boutique booking
+    const bookModes = [['visit', 'In the boutique'], ['video', 'Video call']].map((m) => ({ label: m[1], on: bkMode === m[0], pick: () => this.setState({ bkMode: m[0], booked: false, bookError: '' }) }));
+    const bookTitle = bkMode === 'video' ? 'Book a video consultation' : 'Book a fitting in ' + BQ[bk].city;
+    const bookedText = bkMode === 'video'
+      ? 'Your video consultation request has been received. A stylist from our ' + BQ[bk].city + ' boutique will email a link and a time within one working day.'
+      : 'Your fitting request for ' + BQ[bk].city + ' has been received. A stylist will confirm a time by email within one working day.';
+    const bookBtn = bkMode === 'video' ? 'Request a video call' : 'Request a fitting';
+
+    // Planner countdown
+    const planWed = st.planWed ?? '';
+    let planDays = 'Add your date to see the countdown';
+    let planMiles = [];
+    if (planWed) {
+      const d0 = new Date(planWed + 'T00:00:00');
+      if (!isNaN(d0.getTime())) {
+        const days0 = Math.ceil((d0.getTime() - Date.now()) / 86400000);
+        planDays = days0 < 0 ? 'That date has passed' : days0 === 0 ? 'Today is the day' : days0 + (days0 === 1 ? ' day to go' : ' days to go');
+        const MS = [['Order the wedding outfit', 84], ['Book the first fitting', 70], ['Order jewellery and accessories', 56], ['Final fitting', 21], ['Alterations complete', 10], ['Delivery to you', 5]];
+        planMiles = MS.map((m) => {
+          const dt = new Date(d0.getTime() - m[1] * 86400000);
+          return { label: m[0], when: dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }), ink: dt.getTime() < Date.now() ? '#7A7D85' : '#15151A' };
+        });
+      }
+    }
+
     return {
       // chrome
       tbg: tbg, tink: tink, navLinks: navLinks,
@@ -1102,6 +1505,11 @@ class Component extends DCLogic {
       goHome: nav('home'), goShop: shopNav('All', 'All'), goWish: shopNav('Saved', 'All'), goBag: nav('bag'),
       goLehengas: shopNav('Lehengas', 'All'), goSarees: shopNav('Sarees', 'All'), goSherwanis: shopNav('Sherwanis', 'All'), goJewellery: shopNav('Jewellery', 'All'),
       goAtelier: nav('atelier'), goJournal: nav('journal'), goBoutiques: nav('boutiques'),
+      goFamily: nav('family', { copied: '' }), goTrack: nav('track', { trackError: '' }), goGift: nav('gift', { giftError: '' }), goTrousseau: nav('trousseau'),
+      goVideo: () => this.setState({ view: 'boutiques', bkMode: 'video', toast: '', booked: false, bookError: '' }, toTop),
+      goRent: shopNav('Anarkalis', 'All'),
+      goTrackOrder: () => this.setState({ view: 'track', trackId: placed, trackError: '', toast: '' }, toTop),
+      currencies: currencies,
       goPlanner: () => this.setState({ view: 'home', toast: '' }, () => { try { const e = document.getElementById('planner'); if (e && e.scrollIntoView) e.scrollIntoView(); } catch (x) { /* ignore */ } }),
       joined: joined, notJoined: !joined,
       join: () => {
@@ -1115,6 +1523,7 @@ class Component extends DCLogic {
       isHome: isHome, isShop: view === 'shop', isProduct: view === 'product', isBag: view === 'bag',
       isCheckout: view === 'checkout', isConfirmed: view === 'confirmed', isAtelier: view === 'atelier',
       isJournal: view === 'journal', isBoutiques: view === 'boutiques',
+      isFamily: view === 'family', isTrack: view === 'track', isGift: view === 'gift', isTrousseau: view === 'trousseau',
       // home
       wp: wp, wpSized: wp.sized, ring: wp.ring, disc: wp.disc, rot: rot, wheel: wheel, dots: dots, heroSizes: heroSizes,
       counter: String(cur + 1).padStart(2, '0') + ' / 0' + N,
@@ -1144,25 +1553,42 @@ class Component extends DCLogic {
       galChips: galChips, galFull: gal === 0, galDetail: gal === 1, galSwatch: gal === 2, swatchBg: swatchBg,
       wedInput: (e) => this.setState({ wed: e && e.target ? e.target.value : '' }),
       wedMsg: wedMsg, hasWedMsg: wedMsg !== '',
-      addToBag: () => this.setState({ bag: bagWith(pp.id, sizeNow()), toast: pp.name + (pp.sized ? ', ' + (sizeNow() === 'Made to measure' ? 'made to measure' : 'size ' + sizeNow()) : '') + ', was added to your bag' }),
+      addToBag: () => this.setState({ bag: bagWith(pp.id, sizeNow(), rent), toast: pp.name + (rent && pp.sized ? ' (3-day rental)' : '') + (pp.sized ? ', ' + (sizeNow() === 'Made to measure' ? 'made to measure' : 'size ' + sizeNow()) : '') + ', was added to your bag' }),
       saveToggle: toggleWish(pp.id), saveLabel: psaved ? 'Saved' : 'Save for later',
       backToShop: shopNav(pp.cat, 'All'),
       // bag and checkout
       lines: lines, isEmpty: bag.length === 0, notEmpty: bag.length > 0,
-      subtotalText: inr(subtotal), totalText: inr(subtotal), countText: count + (count === 1 ? ' piece' : ' pieces'),
+      hasDiscount: discount > 0, discountText: inr(discount), bundleHint: bundleHint,
+      subtotalText: inr(subtotal), totalText: inr(total), countText: count + (count === 1 ? ' piece' : ' pieces'),
       goCheckout: nav('checkout'), payOpts: payOpts,
       place: () => {
         const val = (id) => { try { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; } catch (e) { return ''; } };
         const ids = ['co-name', 'co-email', 'co-phone', 'co-addr', 'co-city', 'co-pin'];
         if (ids.some((id) => !val(id))) { this.setState({ formError: 'Fill in every field above to place your order.' }); return; }
         if (val('co-email').indexOf('@') < 1) { this.setState({ formError: 'Enter a valid email address.' }); return; }
-        this.setState({ view: 'confirmed', placed: 'ZK-' + String(100000 + Math.floor(Math.random() * 899999)), paid: inr(subtotal), bag: [], toast: '', formError: '' }, toTop);
+        this.setState({ view: 'confirmed', placed: 'ZK-' + String(100000 + Math.floor(Math.random() * 899999)), paid: inr(total), bag: [], toast: '', formError: '' }, toTop);
       },
       formError: st.formError ?? '', hasFormError: !!st.formError,
       placed: placed, paid: paid,
       // journal and boutiques
+
+      // new features
+      buyModes: buyModes, addLabel: addLabel,
+      sgOpen: sgOpen, sgLabel: sgOpen ? 'Hide size guide' : 'Size guide', sgToggle: () => this.setState({ sgOpen: !sgOpen }), sgUnits: sgUnits, sgRows: sgRows,
+      sgH1: sgHeads[0], sgH2: sgHeads[1], sgH3: sgHeads[2], sgH4: sgHeads[3],
+      swOpen: swOpen, swToggle: () => this.setState({ swOpen: !swOpen }), swDone: swDone, swNotDone: !swDone,
+      swDoneText: 'A fabric swatch card for ' + pp.name + ' will be posted to PIN ' + (st.swPin ?? '') + '. Allow three to five working days.',
+      swSend: swSend, swErr: st.swErr ?? '', hasSwErr: !!st.swErr,
+      reviews: reviews, rvSummary: rvSummary, rvChips: rvChips, rvSubmit: rvSubmit, rvErr: st.rvErr ?? '', hasRvErr: !!st.rvErr, rvDone: !!st.rvDone,
+      famItems: famItems, famEmpty: wish.length === 0, famHas: wish.length > 0, shareText: shareText, copyShare: copyShare, copied: st.copied ?? '', hasCopied: !!st.copied,
+      trackGo: trackGo, trackId: trackId, hasTrack: !!trackId, trackStages: trackStages,
+      trackStatus: trackIdx >= 5 ? 'Your order has been dispatched.' : 'Now at: ' + STAGES[trackIdx][0] + '.',
+      trackError: st.trackError ?? '', hasTrackError: !!st.trackError,
+      giftAmts: giftAmts, giftText: inr(giftAmt), giftAdd: giftAdd, giftError: st.giftError ?? '', hasGiftError: !!st.giftError,
+      tOutfits: tOutfits, tJewels: tJewels, tAccs: tAccs, tSummary: tSummary, tSave: inr(tSave), tTotal: inr(tSum - tSave), tAdd: tAdd,
+      planDateInput: (e) => this.setState({ planWed: e && e.target ? e.target.value : '' }), planDays: planDays, planMiles: planMiles,
       articles: articles, boutiques: boutiques, booked: booked, notBooked: !booked,
-      bookedCity: BQ[bk].city,
+      bookedCity: BQ[bk].city, bookModes: bookModes, bookTitle: bookTitle, bookedText: bookedText, bookBtn: bookBtn,
       book: () => {
         const val = (id) => { try { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; } catch (e) { return ''; } };
         if (!val('bk-name') || val('bk-email').indexOf('@') < 1 || !val('bk-date')) { this.setState({ bookError: 'Enter your name, a valid email address and a preferred date.' }); return; }

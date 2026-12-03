@@ -5,7 +5,10 @@ A luxury Indian wedding wear e-commerce website concept: lehengas, sarees, sherw
 ## Highlights
 - Rotatable circular wheel on the home page, with the background colour changing to match each piece
 - 40 products with filters, product pages, bag, checkout, boutiques and a journal
-- Wedding planner, made-to-measure sizing and a wedding-date check
+- Wedding planner with a wedding-date countdown and dated checklist, made-to-measure sizing and a wedding-date check
+- Currency switcher (INR, USD, GBP, AED), size guide, buy or rent for 3 days, fabric swatch request, and reviews with photos
+- Family shortlist with votes, trousseau builder with 8% set saving, gift cards, order tracking and video consultations
+- WhatsApp stylist button (add your business number to the link in `Main.dc.html`)
 - Real product photos for 8 pieces; the rest use hand-drawn SVG garments
 
 ## Files
