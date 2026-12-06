@@ -9,7 +9,7 @@ A luxury Indian wedding wear e-commerce website concept: lehengas, sarees, sherw
 - Currency switcher (INR, USD, GBP, AED), size guide, buy or rent for 3 days, fabric swatch request, and reviews with photos
 - Family shortlist with votes, trousseau builder with 8% set saving, gift cards, order tracking and video consultations
 - WhatsApp stylist button (add your business number to the link in `index.html`)
-- Real product photos for 14 pieces; the rest use hand-drawn SVG garments
+- Real product photos for 22 pieces; the rest use hand-drawn SVG garments
 
 ## Live demo
 Open `index.html` in any browser, or publish with GitHub Pages (Settings, Pages, deploy from branch `main`, folder `/ (root)`). The site then lives at `https://het2026.github.io/zarkaari-clothing-website-project/`.
@@ -19,6 +19,6 @@ Open `index.html` in any browser, or publish with GitHub Pages (Settings, Pages,
 - `Main.dc.html`: the original Claude Design source (markup, styles and logic)
 - `Garment.dc.html`: SVG garment and jewellery drawings
 - `canvas.json`: Design canvas layout
-- `img/`: product photos (also embedded in `Main.dc.html`)
+- `img/`: product photos (loaded by `index.html`, and embedded in `Main.dc.html`)
 
 Designed as a Claude Design artifact (`.dc.html` format) and exported to a standalone `index.html` with a small template runtime.
