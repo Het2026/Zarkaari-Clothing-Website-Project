@@ -9,7 +9,7 @@ A luxury Indian wedding wear e-commerce website concept: lehengas, sarees, sherw
 - Currency switcher (INR, USD, GBP, AED), size guide, buy or rent for 3 days, fabric swatch request, and reviews with photos
 - Family shortlist with votes, trousseau builder with 8% set saving, gift cards, order tracking and video consultations
 - WhatsApp stylist button (add your business number to the link in `index.html`)
-- Real product photos for 77 pieces; the rest use hand-drawn SVG garments
+- Real product photos for 83 pieces; the rest use hand-drawn SVG garments
 
 ## Live demo
 Open `index.html` in any browser, or publish with GitHub Pages (Settings, Pages, deploy from branch `main`, folder `/ (root)`). The site then lives at `https://het2026.github.io/zarkaari-clothing-website-project/`.
