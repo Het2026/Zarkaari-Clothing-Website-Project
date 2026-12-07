@@ -74,7 +74,7 @@ a{color:inherit}
 <header class="tone" style="background: {{tbg}}; color: {{tink}}">
 <div class="wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 32px; padding-top:20px; padding-bottom:20px">
 <nav aria-label="Primary" style="flex:1 1 380px; display:flex; flex-wrap:wrap; gap:4px 26px; font-size:15px">
-<sc-for list="{{navLinks}}" as="nl" hint-placeholder-count="6">
+<sc-for list="{{navLinks}}" as="nl" hint-placeholder-count="10">
 <button class="reset tone-btn" aria-current="{{nl.cur}}" onClick="{{nl.pick}}" style="padding:8px 0; border-bottom:1px solid {{nl.bd}}">{{nl.label}}</button>
 </sc-for>
 </nav>
@@ -229,7 +229,7 @@ a{color:inherit}
 <div class="wrap sec" style="display:flex; flex-direction:column; gap:40px">
 <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px">
 <h2 class="h2">Bestsellers</h2>
-<button class="reset link" onClick="{{ goShop }}">View all 40 pieces</button>
+<button class="reset link" onClick="{{ goShop }}">View all 84 pieces</button>
 </div>
 <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:40px 24px">
 <sc-for list="{{best}}" as="p" hint-placeholder-count="6">
@@ -1072,7 +1072,7 @@ class Component extends DCLogic {
     // id, name, kind, category, price, fabric, fill, zari, studio, ink, ceremonies, for, tag, craft, description
     const RAW = [
       ['p1', 'Rajwara Bridal Lehenga', 'lehenga', 'Lehengas', 685000, 'Ruby velvet with hand zardozi', '#8E1230', '#E3BE6A', '#2B0711', '#F3E3C8', 'Wedding', 'Bride', 'Bestseller', 'Zardozi', 'A heavy ruby velvet lehenga with hand-laid zardozi borders, a scalloped hem and a sheer matching dupatta.'],
-      ['p2', 'Gulabo Rose Lehenga', 'lehenga', 'Lehengas', 420000, 'Rose organza with resham florals', '#D9728A', '#B8893A', '#F7DEE3', '#3B1620', 'Sangeet,Reception', 'Bride,Guest', '', 'Resham', 'Layers of rose organza scattered with resham florals, made for sangeet nights and long dances.'],
+      ['p2', 'Gulabo Rose Lehenga', 'lehenga', 'Lehengas', 420000, 'Rose organza with resham florals', '#D9728A', '#B8893A', '#F7DEE3', '#3B1620', 'Sangeet,Reception', 'Bride,Guest', 'Bestseller', 'Resham', 'Layers of rose organza scattered with resham florals, made for sangeet nights and long dances.'],
       ['p3', 'Mehrunnisa Ivory Lehenga', 'lehenga', 'Lehengas', 540000, 'Ivory raw silk with gold chikankari', '#EFE6D4', '#B58A2E', '#1F2A3F', '#F2EAD9', 'Wedding,Reception', 'Bride', 'Bestseller', 'Chikankari', 'Ivory raw silk with fine chikankari in gold thread and a softly scalloped hem.'],
       ['p4', 'Noor-e-Chand Champagne Lehenga', 'lehenga', 'Lehengas', 480000, 'Champagne tissue with mirror work', '#D9BE93', '#8C6A2A', '#3A2A1E', '#F1E3CC', 'Reception,Sangeet', 'Bride,Guest', '', 'Mirror work', 'Champagne tissue that catches the light, finished with hand-set mirrors along every border.'],
       ['p5', 'Padmavati Emerald Lehenga', 'lehenga', 'Lehengas', 610000, 'Emerald silk with kundan and zari', '#0F6B4F', '#E3BE6A', '#07271E', '#EADFC4', 'Wedding', 'Bride', 'New', 'Zardozi', 'Deep emerald silk with a lotus medallion, kundan accents and a wide zari hem.'],
@@ -1080,13 +1080,13 @@ class Component extends DCLogic {
       ['p7', 'Kesariya Haldi Lehenga', 'lehenga', 'Lehengas', 215000, 'Saffron georgette with gota patti', '#F0A423', '#A8322C', '#FBE9BE', '#4A2A05', 'Haldi,Mehendi', 'Bride,Guest', '', 'Gota patti', 'Sunny saffron georgette trimmed with gota patti, light enough for a haldi morning.'],
       ['p8', 'Sindoor Raas Lehenga', 'lehenga', 'Lehengas', 330000, 'Vermilion silk with mirror and thread work', '#C9302C', '#E3BE6A', '#FADCD6', '#4A0E0C', 'Sangeet,Mehendi', 'Bride,Guest', '', 'Mirror work', 'A vermilion silk lehenga with mirror and thread work, cut for raas and long evenings of dancing.'],
       ['p9', 'Banarasi Kadhua Saree, Ruby', 'saree', 'Sarees', 265000, 'Katan silk, handwoven kadhua', '#A31535', '#E3BE6A', '#F3D9DE', '#3A0A15', 'Wedding,Reception', 'Bride,Guest', 'Bestseller', 'Banarasi weaving', 'A handwoven katan silk saree with a kadhua border and a heavily worked pallu in gold zari.'],
-      ['p10', 'Kanjivaram Temple Saree, Emerald', 'saree', 'Sarees', 198000, 'Pure silk with zari temple border', '#0F6B4F', '#E3BE6A', '#D9EBE3', '#06281E', 'Wedding', 'Bride,Guest', '', 'Temple border weaving', 'Pure silk in emerald, woven with a wide temple border and a rich gold zari pallu.'],
+      ['p10', 'Kanjivaram Temple Saree, Emerald', 'saree', 'Sarees', 198000, 'Pure silk with zari temple border', '#0F6B4F', '#E3BE6A', '#D9EBE3', '#06281E', 'Wedding', 'Bride,Guest', 'Bestseller', 'Temple border weaving', 'Pure silk in emerald, woven with a wide temple border and a rich gold zari pallu.'],
       ['p11', 'Zari Tissue Saree, Gold', 'saree', 'Sarees', 142000, 'Gold tissue with woven zari', '#D8B35A', '#8C6A2A', '#3B2A12', '#F5E8C7', 'Reception,Sangeet', 'Bride,Guest', '', 'Brocade', 'A lightweight tissue saree that shimmers in gold, with a plain body and a woven zari border.'],
       ['p12', 'Organza Hand-Painted Saree, Blush', 'saree', 'Sarees', 98000, 'Silk organza, hand painted florals', '#EBB7BE', '#B8893A', '#FBEFF0', '#3C1B22', 'Mehendi,Haldi', 'Bride,Guest', '', 'Hand painting', 'Sheer silk organza painted by hand with soft blush florals and finished with a gold edge.'],
       ['p13', 'Patola Double Ikat Saree, Indigo', 'saree', 'Sarees', 320000, 'Silk double ikat', '#243A7A', '#E3BE6A', '#E5E9F6', '#131C3F', 'Wedding', 'Bride,Guest', '', 'Ikat', 'A double ikat silk saree in deep indigo, woven so the pattern appears identically on both sides.'],
       ['p14', 'Chanderi Kota Saree, Pearl', 'saree', 'Sarees', 76000, 'Chanderi silk-cotton with zari', '#E9E3D6', '#B8893A', '#2E3C3A', '#EEE8D8', 'Haldi,Mehendi', 'Guest,Bride', '', 'Handloom', 'A featherlight Chanderi in pearl, with a fine zari border for daytime ceremonies.'],
       ['p15', 'Maharaja Zardozi Sherwani, Ivory', 'sherwani', 'Sherwanis', 395000, 'Ivory raw silk with zardozi', '#EDE3CF', '#B58A2E', '#43101C', '#F3E3C8', 'Wedding', 'Groom', 'Bestseller', 'Zardozi', 'A knee-length ivory sherwani with zardozi on the chest and hem, a mandarin collar and a contrasting stole.'],
-      ['p16', 'Nawabi Brocade Sherwani, Gold', 'sherwani', 'Sherwanis', 345000, 'Gold brocade with silk lining', '#C9A45A', '#6F4F18', '#1C1410', '#F2E2BC', 'Wedding,Reception', 'Groom', '', 'Brocade', 'Woven gold brocade tailored into a structured sherwani with a clean, high collar.'],
+      ['p16', 'Nawabi Brocade Sherwani, Gold', 'sherwani', 'Sherwanis', 345000, 'Gold brocade with silk lining', '#C9A45A', '#6F4F18', '#1C1410', '#F2E2BC', 'Wedding,Reception', 'Groom', 'Bestseller', 'Brocade', 'Woven gold brocade tailored into a structured sherwani with a clean, high collar.'],
       ['p17', 'Rajputana Sherwani, Wine', 'sherwani', 'Sherwanis', 410000, 'Wine silk with gold thread work', '#6E1230', '#E3BE6A', '#EFDCD2', '#36091A', 'Wedding', 'Groom', '', 'Zardozi', 'A wine silk sherwani with gold thread work on the placket and cuffs, worn with a contrasting stole.'],
       ['p18', 'Jaipur Bandhgala, Midnight', 'bandhgala', 'Sherwanis', 185000, 'Midnight wool-silk', '#1A2547', '#D9B25E', '#E3E7F2', '#121A33', 'Reception,Sangeet', 'Groom,Guest', 'New', 'Hand finishing', 'A sharply cut Jodhpuri jacket in midnight wool-silk with gold buttons and matching trousers.'],
       ['p19', 'Jodhpuri Velvet Bandhgala, Emerald', 'bandhgala', 'Sherwanis', 215000, 'Emerald cotton velvet', '#0E5A44', '#E3BE6A', '#DCEBE4', '#052A1F', 'Reception,Sangeet', 'Groom,Guest', 'New', 'Hand finishing', 'Emerald velvet in a closed-collar bandhgala silhouette, with structured shoulders and a clean front.'],
@@ -1101,7 +1101,7 @@ class Component extends DCLogic {
       ['p28', 'Silk Kurta Set, Saffron', 'kurta', 'Kurta sets', 94000, 'Saffron raw silk', '#EBA33A', '#7A4A1A', '#FBEACB', '#3F2606', 'Haldi', 'Groom,Guest', '', 'Hand finishing', 'Saffron raw silk with a tonal placket, chosen for haldi mornings.'],
       ['p29', 'Banarasi Kurta Set, Peacock', 'kurta', 'Kurta sets', 112000, 'Peacock Banarasi brocade', '#0F6E78', '#E3BE6A', '#D9EDEE', '#06282C', 'Sangeet,Mehendi', 'Groom,Guest', '', 'Banarasi weaving', 'Peacock-blue Banarasi brocade tailored into a clean kurta set.'],
       ['p30', 'Rani Haar Kundan Necklace', 'necklace', 'Jewellery', 640000, 'Kundan with ruby-red drops', '#B01438', '#E3BE6A', '#2A0A12', '#F3E3C8', 'Wedding', 'Bride', 'Bestseller', 'Kundan', 'A layered kundan necklace with ruby-red drops and a central pendant, made to sit over a bridal neckline.'],
-      ['p31', 'Navratna Choker', 'necklace', 'Jewellery', 385000, 'Nine-stone kundan choker', '#1C7A5C', '#D9B25E', '#ECE9E3', '#10281F', 'Wedding,Reception', 'Bride,Guest', '', 'Kundan', 'A close-fitting choker set with nine stones in the traditional navratna arrangement.'],
+      ['p31', 'Navratna Choker', 'necklace', 'Jewellery', 385000, 'Nine-stone kundan choker', '#1C7A5C', '#D9B25E', '#ECE9E3', '#10281F', 'Wedding,Reception', 'Bride,Guest', 'Bestseller', 'Kundan', 'A close-fitting choker set with nine stones in the traditional navratna arrangement.'],
       ['p32', 'Pearl Layered Haar', 'necklace', 'Jewellery', 295000, 'Freshwater pearls, gold-plated clasp', '#F1ECE2', '#D9B25E', '#3A1D2B', '#F5E7D6', 'Reception,Sangeet', 'Bride,Guest', '', 'Hand strung', 'Layered strands of freshwater pearls with a gold-plated clasp and a drop pendant.'],
       ['p33', 'Polki Chandbali Jhumkas', 'jhumka', 'Jewellery', 168000, 'Polki and pearl drops', '#E8DCC8', '#D9B25E', '#1F2F4A', '#F0E8D8', 'Wedding,Reception', 'Bride,Guest', 'New', 'Polki', 'Chandbali-style earrings set with polki and finished with pearl drops.'],
       ['p34', 'Meenakari Peacock Jhumkas', 'jhumka', 'Jewellery', 124000, 'Enamelled gold-plated jhumkas', '#1E8F8A', '#E3BE6A', '#F7E4D8', '#3A1D10', 'Sangeet,Mehendi', 'Bride,Guest', '', 'Meenakari', 'Peacock jhumkas painted in teal and green enamel.'],
@@ -1289,7 +1289,7 @@ class Component extends DCLogic {
       const n = P.filter((x) => has(x.occ, o[0])).length;
       return { name: o[0], desc: o[2], count: n + ' pieces', kind: p.kind, tone: p.fill, acc: p.acc, stroke: p.line, tileBg: p.tileBg, ink: p.ink, img: p.img, hasImg: p.hasImg, fg: p.hasImg ? '#FFFFFF' : p.ink, pick: shopNav('All', o[0]) };
     });
-    const best = ['p1', 'p9', 'p15', 'p3', 'p30', 'p19'].map(byId).map(card);
+    const best = ['p1', 'p9', 'p15', 'p3', 'p30', 'p19', 'p2', 'p10', 'p16', 'p31'].map(byId).map(card);
 
     // Planner
     const planRoles = ['Bride', 'Groom', 'Guest'].map((r) => ({ label: r, on: role === r, pick: () => this.setState({ role: r }) }));
